@@ -1,0 +1,7 @@
+interface:
+  display_name: "Skill Authoring"
+  short_description: "Create thin reasoning-first skills."
+  default_prompt: "$skill-authoring Help me create or materially redesign this skill. Stay in design mode until I approve the reasoning method."
+
+policy:
+  allow_implicit_invocation: true

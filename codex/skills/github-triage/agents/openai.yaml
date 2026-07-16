@@ -1,0 +1,7 @@
+interface:
+  display_name: "Github Triage"
+  short_description: "Classify GitHub issues and PRs."
+  default_prompt: "$github-triage Triage this scoped GitHub queue and return URL-first buckets."
+
+policy:
+  allow_implicit_invocation: true

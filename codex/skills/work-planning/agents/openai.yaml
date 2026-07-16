@@ -1,0 +1,7 @@
+interface:
+  display_name: "Work Planning"
+  short_description: "Turn uncertain work into an execution brief."
+  default_prompt: "$work-planning Help me turn this large or uncertain effort into a decision-complete execution brief."
+
+policy:
+  allow_implicit_invocation: true

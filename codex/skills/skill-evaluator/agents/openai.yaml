@@ -1,0 +1,4 @@
+interface:
+  display_name: "Skill Evaluator"
+  short_description: "Audit completed skill runs from evidence."
+  default_prompt: "$skill-evaluator Audit the named skill against this completed session and route evidence-backed change candidates."

@@ -1,0 +1,9 @@
+# Suggested Codex settings for maintainer-orchestrator sessions.
+# Copy into .codex/config.toml for repo-scoped use or ~/.codex/config.toml for personal use.
+
+[agents]
+max_threads = 6
+max_depth = 1
+
+# max_depth=1 allows root -> worker, but prevents worker -> worker recursion.
+# Keep it at 1 unless a workflow explicitly requires nested delegation.
