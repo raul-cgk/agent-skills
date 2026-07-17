@@ -24,6 +24,7 @@ Instructions for agents modifying this repository. These rules are repository-sp
 
 - A skill owns its reasoning method: applicability, outcome, observable operations, decision or stopping conditions, and the minimum result needed downstream.
 - Descriptions state when the skill applies, not how its workflow operates.
+- Write skills as self-contained descriptions of current behavior. State what the skill must do; do not reference previous versions, prior failures, or rejected behavior unless necessary to make the current instruction unambiguous.
 - Keep skills thin. Prefer the smallest ordered reasoning structure that carries the behavior.
 - Express operations as atomic, verb-led bullets; use prose only where calibration or causal explanation would otherwise be lost.
 - Keep only behavior-changing, reviewable instructions. Delete no-op guidance such as "be thorough," "think carefully," or "write a good response."

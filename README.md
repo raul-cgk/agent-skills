@@ -9,7 +9,7 @@ Each skill is available in native Claude Code and Codex formats. Every skill fol
 | Skill | Use it when |
 |---|---|
 | [`skill-authoring`](codex/skills/skill-authoring/SKILL.md) | Creating or materially redesigning a thin, reasoning-first agent skill |
-| [`work-planning`](codex/skills/work-planning/SKILL.md) | Turning large or uncertain product and engineering work into a decision-complete execution brief |
+| [`work-planning`](codex/skills/work-planning/SKILL.md) | Developing broad, evidence-grounded plans for large or uncertain product and engineering work |
 | [`github-triage`](codex/skills/github-triage/SKILL.md) | Classifying GitHub issues and checking whether they are ready for autonomous work |
 | [`maintainer-orchestrator`](codex/skills/maintainer-orchestrator/SKILL.md) | Managing worker lanes, independent review and QA, CI, recovery, and landing decisions without implementing in root |
 | [`github-autoreview`](codex/skills/github-autoreview/SKILL.md) | Reviewing a change independently with root-cause and scope evidence |
