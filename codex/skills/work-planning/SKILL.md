@@ -47,7 +47,8 @@ Develop an integrated, evidence-grounded plan that makes the whole effort and it
 
 - Present the plan in the structure that best supports the user's review.
 - Put high-leverage decisions before mechanical implementation detail.
-- Create or edit planning artifacts and tracker items when requested or required by repository convention.
+- Create or edit planning artifacts when requested or required by repository convention.
+- Hand approved tracker publication to `github-issues`; do not render or mutate issues in work-planning.
 - Use one canonical record when multi-session continuity would otherwise be lost.
 - Make a requested handoff self-contained.
 - Mark candidate work as pending independent readiness evaluation.

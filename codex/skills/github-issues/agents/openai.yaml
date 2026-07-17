@@ -1,0 +1,7 @@
+interface:
+  display_name: "GitHub Issues"
+  short_description: "Author and publish bounded GitHub issues."
+  default_prompt: "$github-issues Turn this bounded request or approved plan into one or more cold-start GitHub issues."
+
+policy:
+  allow_implicit_invocation: true
