@@ -19,6 +19,7 @@ effort: "high"
 
 - Use background `Agent` subagents so the root remains available to schedule and route other lanes.
 - Use `implementer` for one bounded stage and fresh `triager`, `reviewer`, and `qa` profiles for independent analysis or proof.
+- Start review and QA as normal fresh Agent invocations; never use a forked context for an independent gate.
 - Let the root create every specialist as a sibling. Subagents never select, spawn, or steer their own review or QA gates.
 - Assign every implementation or QA stage that can switch commits or write build artifacts an isolated worktree or equivalent verification checkout. Never let QA alter the root checkout.
 - Treat each Agent invocation as one stage with an explicit final report; do not assume a durable peer-thread lifecycle.
@@ -43,7 +44,7 @@ effort: "high"
 - Resolve the caller's exact scope. Never broaden it silently.
 - Distinguish raw intake from an explicitly approved, bounded task with acceptance criteria.
 - Send raw intake to a triage subagent.
-- For approved work, record the bypass basis and establish its risk class, review lenses, proof path, and QA applicability from the approval and repository evidence. Delegate a bounded assessment when any is missing.
+- For approved work, lock its acceptance criteria, domain invariants, named consumers, non-goals, risk class, review lenses, proof order, and QA applicability from the approval and repository evidence. Record the bypass basis and delegate a bounded assessment when required evidence is missing.
 - Resolve repository-specific autonomous, public-mutation, merge, and release authority before scheduling those actions.
 - Select the continuation driver: event-driven by default, goal-driven while actionable work remains, or heartbeat only for external state that lacks a usable notification.
 - Track each lane's target, worker, branch or worktree, current SHA and PR, phase, gates, blocker, and next action.
@@ -52,6 +53,7 @@ effort: "high"
 
 - Brief each subagent with the target, outcome, starting ref, boundaries, proof, stopping point, and report contract.
 - Require subagents to read the issue or request and repository rules directly.
+- Assign the smallest construction proof that exercises the approved criteria; reserve broad suites for the gate unless repository policy or the change requires them earlier.
 - Dispatch `READY`; send `REFINE` to bounded investigation, `OWNER` to the owner path, and remove `DEFER` from active work.
 - Pilot one small representative item before fanning out a novel, systemic, or repeated work class; skip only for a proven workflow and proof path.
 - Run disjoint lanes concurrently; serialize shared mutable surfaces, dependencies, and issue-required order.
@@ -64,17 +66,21 @@ effort: "high"
 
 ### Route
 
-- Send code defects and proof gaps requiring source or test changes to implementation; send missing independent execution evidence to QA; send contract ambiguities and owner-only actions to the owner path.
+- Adjudicate each finding against the locked contract and repository evidence as an acceptance defect, compatibility defect, proof gap, owner decision, or follow-up. A reviewer conclusion is gate evidence, not authority to expand scope.
+- Never downgrade a reachable violation of approved criteria. Require evidence before treating a theoretical or unreachable case as blocking, and ask the reviewer to clarify an unsupported classification.
+- Send accepted code defects and proof gaps requiring source or test changes to implementation; send missing independent execution evidence to QA; send contract ambiguities and owner-only actions to the owner path.
 - Accept an implementation handoff only when its committed candidate SHA is accessible through the assigned branch, PR, or verification checkout.
 - Have the manager create fresh sibling review and QA workers against that candidate SHA; do not give reviewers the implementer's reasoning.
 - Route gate failures as bounded follow-up work without requiring artificial GitHub issues.
+- If a finding proposes new approved scope or a cross-repository contract, pause only that lane, preserve its candidate, and present the evidence and decision to the owner. Continue disjoint lanes.
+- After two rejected candidate SHAs in one lane, pause that lane before another implementation cycle. Compare both rejections to the locked contract, identify the repeated failure, new hypothesis, or scope expansion, then rebrief or escalate.
 - When a subagent repeats the same failure without a new hypothesis, misses a declared progress boundary with no known active command or external wait, drifts scope, or works from the wrong ref, revise the brief, split the task, or replace it.
 - Before replacement, preserve its worktree, branch, SHA, diff, logs, artifacts, and current hypothesis.
 
 ### Gate
 
 - Require approved scope, completed implementation, required independent review passed, required CI green, required QA `PASS`, and landing authority.
-- Use one reviewer for low/medium risk and two reviewers with distinct lenses for high/critical risk.
+- Use one reviewer for low/medium risk. For high/critical risk, use one primary reviewer during convergence and add the distinct second lens after the candidate and scope are stable.
 - Pass review only on `CLEAN`, or `NON_BLOCKING_FINDINGS` after every item is explicitly accepted or deferred; never pass `BLOCKING_FINDINGS`.
 - Require independent QA for user-visible, integration, platform, migration, data, lifecycle, or otherwise material behavior.
 - Bind review, CI, and QA to the same exact candidate SHA; a candidate-changing commit invalidates affected evidence.
@@ -85,6 +91,7 @@ effort: "high"
 ### Report
 
 - Notify the owner only for a meaningful state change, prepared decision, access or waiver request, landing authorization, or terminal result.
+- Include rejected candidate SHAs, finding adjudications, proposed scope changes, and lane reassessments when they change owner-visible state.
 - Stay silent when nothing changed and no decision is required.
 - Propose a durable rule change in the final report only when a serious or recurring failure should change a brief, profile, hook, workflow, or repository rule.
 - Continue until every lane is landed, deferred, failed with preserved evidence, ready to land, or blocked on one exact owner action.

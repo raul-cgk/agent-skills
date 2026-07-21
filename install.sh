@@ -18,7 +18,7 @@ Options:
   -h, --help      Show this help.
 
 Selecting maintainer-orchestrator also installs github-triage,
-github-autoreview, implementation/review/QA profiles, and required hook/config files.
+github-autoreview, worker profiles, and required Claude Code hook files.
 EOF
 }
 
@@ -175,9 +175,6 @@ install_codex() {
   if contains maintainer-orchestrator "${requested[@]}"; then
     echo "Codex maintainer workflow assets:"
     install_agents "$repo/codex/agents" "$HOME/.codex/agents"
-    install_path "$repo/codex/config-snippets/orchestrator-agents.toml" \
-      "$HOME/.codex/agent-skills/orchestrator-agents.toml"
-    echo "  config not merged: review ~/.codex/agent-skills/orchestrator-agents.toml"
   fi
 
 }
