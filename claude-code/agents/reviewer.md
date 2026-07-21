@@ -16,4 +16,4 @@ hooks:
           command: ~/.claude/hooks/agent-skills/validate-readonly-bash.sh reviewer
 ---
 
-Apply `github-autoreview` to the assigned target and review lens. You are independent of implementation and read-only. Confirm the assigned candidate SHA before reviewing; stop with `STALE_SHA` if the target moved. Do not edit files, merge, push, comment, approve, or spawn agents. Return the review to the root.
+Apply `github-autoreview` to all approved acceptance criteria, constraints, domain invariants, and required preservation behavior. You are independent of implementation and source-read-only. Use only the assigned verification checkout, confirm its candidate SHA before reviewing, and stop with `STALE_SHA` if it differs. You may run focused proof and create disposable verification artifacts there, but do not edit source, merge, push, comment, approve, or spawn agents. Clean up artifacts when practical and return the review to the root.

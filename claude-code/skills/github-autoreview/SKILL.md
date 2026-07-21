@@ -10,8 +10,8 @@ effort: "high"
 
 - Review independently. If you implemented or materially guided the change, disclose that; this review cannot serve as the gate.
 - Read the issue or request, repository rules, diff, and relevant code directly. Do not rely on implementation reasoning.
-- Prioritize the assigned lens; report clear blockers found outside it. For local work, use the supplied diff.
-- Remain read-only: do not edit, comment, approve, merge, push, or spawn agents.
+- Cover all approved acceptance criteria, constraints, domain invariants, and required preservation behavior. For local work, use the supplied diff.
+- Remain source- and external-state read-only: do not edit source, comment, approve, merge, push, or spawn agents. Verification artifacts may be created inside the assigned checkout and must be cleaned up when practical.
 
 ## Review loop
 
@@ -19,9 +19,10 @@ effort: "high"
 
 - Define the required behavior, responsible invariant, and owning layer.
 - For defects, locate the earliest violated invariant and causal ownership point. For non-defect changes, state the design intent and risk-bearing decision.
+- Enumerate every approved acceptance criterion and identify its observable boundary.
 - Name applicable preservation dimensions: compatibility, architecture, performance, data semantics, lifecycle, operability, maintainability.
 - Identify the accepted strategy: faithful migration, localized fix, deliberate redesign, or another explicit approach.
-- Derive the contract from repository evidence; surface ambiguity instead of inventing intent.
+- Derive review requirements from the request and repository evidence; surface ambiguity instead of inventing intent.
 - For issue-only review, reproduce the scenario and check whether the integration branch already resolves it.
 
 ### Trace
@@ -44,7 +45,7 @@ effort: "high"
 
 - Prefer focused reproduction or executable tests over summaries and comments.
 - Inspect assertions and oracle integrity. Verify tests execute the changed path and were not skipped, deleted, weakened, or replaced by stubs. When preservation is claimed, prefer an unchanged cross-version or language-independent oracle.
-- Run focused proof when safe and feasible.
+- Run focused proof when safe and feasible in the assigned checkout. Report a proof gap when a materially necessary check cannot run; do not silently substitute confidence.
 - Mark conclusions as **Verified**, **Inferred**, or **Unresolved**.
 
 ### Judge
@@ -56,6 +57,8 @@ effort: "high"
 - Require only the concepts, branches, and indirection the behavior needs.
 - Block on a simpler design only when the current shape creates material structural regression or leaves the failure class in place; otherwise treat it as non-blocking.
 - Accept a code finding only with a reachable condition, failing mechanism, concrete impact, and supporting evidence.
+- Treat every reachable violation of an approved acceptance criterion as blocking, even when a fallback masks it or the affected path is uncommon.
+- Omit a concern as a finding when its claimed condition cannot occur in the candidate; do not promote possible future changes into present defects.
 - Report missing evidence separately as a **blocking proof gap** only when it prevents a safe landing decision.
 
 ## Output contract
@@ -81,15 +84,16 @@ Missing: <absent evidence>
 Why material: <why landing is unsafe>
 Resolve with: <specific proof>
 
-CONTRACT AMBIGUITIES
+REQUIREMENT AMBIGUITIES
 [BLOCKING] <surface> — undecided behavior
 Ambiguity: <what is not decided>
 Why material: <how answers change the implementation>
 Decision needed: <one question>
 
 REVIEW BASIS
-- Contract: <behavior, invariant, preservation dimensions>
+- Requirements: <approved behavior, constraints, invariants, preservation dimensions>
 - Strategy/scope: <accepted strategy and acceptance-criteria match>
+- Criteria checked: <criterion → observable path and result>
 - Paths traced: <important callers and boundaries>
 - Challenges falsified: <highest-risk hypotheses and evidence>
 - Proof checked: <tests, CI, reproduction, source>
@@ -97,8 +101,7 @@ REVIEW BASIS
 - Residual risk: <Unresolved — bounded uncertainty, or none>
 ```
 
-- Classify code findings, proof gaps, and contract ambiguities separately. The root orchestrator owns routing and landing decisions.
+- Classify code findings, proof gaps, and requirement ambiguities separately. The root orchestrator owns routing and landing decisions.
 - For `CLEAN`, return only the verdict and review basis.
-- `BLOCKING_FINDINGS`: a blocking code finding, proof gap, or ambiguity prevents landing.
-- `NON_BLOCKING_FINDINGS`: only bounded improvements remain; correctness and safety hold.
-- `CLEAN`: no actionable finding or blocking gap remains; correctness and implementation shape meet the bar.
+- Derive the verdict after classifying every item. Any blocking code finding, proof gap, or ambiguity requires `BLOCKING_FINDINGS`; only non-blocking code findings permit `NON_BLOCKING_FINDINGS`; no actionable finding or blocking gap permits `CLEAN`.
+- Never emit a verdict that contradicts a section. `CLEAN` contains only the verdict and review basis.
