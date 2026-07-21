@@ -84,7 +84,6 @@ Before implementation, return:
 After implementation, return:
 
 - changed surfaces;
-- effective prompt size;
 - structural validation performed;
 - behavioral proof performed or still missing;
 - independent-review prompt;

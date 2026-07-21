@@ -18,7 +18,7 @@ Options:
   -h, --help      Show this help.
 
 Selecting maintainer-orchestrator also installs github-triage,
-github-autoreview, custom-agent definitions, and required Claude Code hook files.
+github-autoreview, custom-agent definitions, and required Claude Code verification-hook files.
 EOF
 }
 
@@ -154,8 +154,8 @@ install_claude() {
   if contains maintainer-orchestrator "${requested[@]}"; then
     echo "Claude Code maintainer workflow assets:"
     install_agents "$repo/claude-code/agents" "$HOME/.claude/agents"
-    install_path "$repo/claude-code/hooks/validate-readonly-bash.sh" \
-      "$HOME/.claude/hooks/agent-skills/validate-readonly-bash.sh"
+    install_path "$repo/claude-code/hooks/validate-verification-bash.sh" \
+      "$HOME/.claude/hooks/agent-skills/validate-verification-bash.sh"
   fi
 
 }

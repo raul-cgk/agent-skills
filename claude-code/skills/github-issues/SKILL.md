@@ -18,7 +18,7 @@ effort: "high"
 ## Qualify
 
 - Classify the input as one bounded issue, a decision-complete issue set, or work that still needs planning.
-- Treat work as decision-complete only when the selected behavior, boundaries, dependencies, and proof are stable enough that remaining answers cannot reshape the issues.
+- Treat work as decision-complete only when the selected behavior, boundaries, dependencies, and proof plan are stable enough that remaining answers cannot reshape the issues.
 - Obtain cheap read-only evidence that can complete the input without changing its shape.
 - Stop with `NEEDS WORK-PLANNING` when a material product, contract, architecture, sequencing, or proof question remains. State the question and how its answer changes issue shape.
 - Search the target scope for an obvious duplicate before creating new tracker state. Surface the existing issue instead of silently duplicating it.
@@ -27,14 +27,14 @@ effort: "high"
 
 - Read the complete request, source issue, specification, or execution brief and its material comments.
 - Read repository rules, required issue templates, and the product or architecture sources they identify.
-- Inspect code, history, and tracker conventions only far enough to establish the outcome, owning surface, selected decisions, constraints, exclusions, and credible proof.
+- Inspect code, history, and tracker conventions only far enough to establish the outcome, owning surface, selected decisions, constraints, exclusions, and credible proof plan.
 - Separate verified evidence, approved decisions, and assumptions. Do not publish assumptions as settled requirements.
 
 ## Shape
 
 - Keep one issue when one bounded worker can deliver and prove the outcome.
 - Otherwise produce the fewest vertical issues that each make an observable capability independently true.
-- Preserve approved execution-brief candidates unless a candidate fails the cold-start, ownership, dependency, or proof test. Obtain approval before merging or splitting approved candidates.
+- Preserve approved plan slices unless a slice fails the cold-start, ownership, dependency, or proof-plan test. Obtain approval before merging or splitting approved slices.
 - Write standalone titles in repository domain language that name the outcome or concrete problem. Reject vague container titles.
 - Distinguish relationships:
   - parent and sub-issue express hierarchy;
@@ -47,11 +47,11 @@ effort: "high"
 
 ## Challenge
 
-- Run the cold-start test: a fresh `github-triage` session must understand the outcome, selected approach, boundaries, dependencies, and proof without recovering the authoring conversation.
+- Run the cold-start test: a fresh `github-triage` session must understand the outcome, selected approach, boundaries, dependencies, and proof plan without recovering the authoring conversation.
 - Require each issue to leave no material product or contract choice to its worker.
 - Require one bounded ownership surface and an independently observable completion condition, subject only to declared prerequisites.
 - Merge layer-only tasks into an outcome-bearing slice unless a separately landable enabling or migration change is genuinely required.
-- Keep stable decisions, constraints, and proof in the body. Omit volatile implementation recipes and exhaustive file lists unless a canonical path is itself part of the contract.
+- Keep stable decisions, constraints, and the proof plan in the body. Omit volatile implementation recipes and exhaustive file lists unless a canonical path is itself part of the contract.
 
 ## Authorize
 
@@ -72,7 +72,7 @@ effort: "high"
 
 - Read back every created issue, body, relationship, and requested metadata value.
 - Preserve successful URLs when a later mutation fails. Report the exact partial state and bounded recovery action.
-- Return created URLs in dependency order and state: `Candidate for github-triage; readiness not certified.`
+- Return created URLs in dependency order and state: `Ready for github-triage evaluation; readiness not certified.`
 
 ## Issue contract
 
@@ -93,6 +93,6 @@ Title: <standalone observable outcome or concrete problem>
 ## Acceptance criteria
 - <observable condition>
 
-## Proof
+## Proof plan
 <credible verification path>
 ```

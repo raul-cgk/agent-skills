@@ -12,10 +12,24 @@ Instructions for agents modifying this repository. These rules are repository-sp
 - Preserve harness-native behavior; Claude and Codex versions do not need identical skill bodies.
 - When a reference must remain identical across harnesses, keep one copy in each skill and add or preserve a parity assertion.
 
+## Connected workflow contract
+
+Use this map when changing connected skills. It is an authoring consistency contract, not a shared runtime dependency; each installed skill must remain self-contained.
+
+`intake → planning when needed → issue → triage → work contract → implementation candidate → review/QA/CI → gate → landing/reporting`
+
+- A **plan slice** is a proposed vertical unit of work. It is not ready or authorized work.
+- An **issue contract** records the outcome, boundaries, decisions, dependencies, acceptance criteria, and proof plan. Creating it does not certify readiness.
+- **Triage** classifies an item as `READY`, `REFINE`, `OWNER`, or `DEFER`. A `READY` result identifies the next operation: `IMPLEMENT`, `FIX`, `REVIEW`, or `PROVE`. It means that operation is actionable under authority already granted by the caller or repository rules; triage cannot grant additional authority.
+- A **work contract** is the authorized execution basis: outcome, acceptance criteria, constraints, invariants, boundaries, consumers, non-goals, preservation requirements, proof plan, QA applicability, and authority basis.
+- An **implementation candidate** is one exact commit SHA. Review, QA, and CI evidence apply only to that SHA; a new SHA invalidates every prior gate result.
+- A **proof plan** says how behavior will be checked. **Proof execution** is what was run. **Evidence** is the resulting observation or artifact.
+- A **gate** is the landing decision for one implementation candidate, based on its work contract and same-SHA evidence. Workers produce findings, evidence, and verdicts; the orchestrator adjudicates them and either returns `READY_TO_LAND` or routes the failure.
+- Skill bodies own reasoning; metadata and profiles own invocation, models, tools, and permissions; hooks own enforceable safety; the installer owns distribution. Duplicate a responsibility only as an intentional safety boundary.
+- When changing a defined term, state, or output, inspect and update every producer, consumer, profile, hook, installer path, and harness-specific counterpart affected by that change.
+
 ## Scope
 
-- Do exactly what the user requested.
-- Missing referenced file or required context: stop and ask rather than guessing.
 - Preserve unrelated user changes in dirty worktrees.
 - Do not add packaging, release, compatibility, or installation machinery unless the requested behavior requires it.
 - Do not install skills into the user's real harness directories unless explicitly requested.
@@ -27,15 +41,13 @@ Instructions for agents modifying this repository. These rules are repository-sp
 - Write skills as self-contained descriptions of current behavior. State what the skill must do; do not reference previous versions, prior failures, or rejected behavior unless necessary to make the current instruction unambiguous.
 - Keep skills thin. Prefer the smallest ordered reasoning structure that carries the behavior.
 - Express operations as atomic, verb-led bullets; use prose only where calibration or causal explanation would otherwise be lost.
-- Keep only behavior-changing, reviewable instructions. Delete no-op guidance such as "be thorough," "think carefully," or "write a good response."
-- A reviewer must be able to identify concrete noncompliance with every instruction.
+- Keep only behavior-changing instructions whose noncompliance a reviewer can identify. Delete no-op guidance such as "be thorough," "think carefully," or "write a good response."
 - Treat line count as a review signal, not an acceptance criterion. There is no minimum; an ordinary skill should usually remain at or below 150 lines including frontmatter and any reference it requires on every invocation. At 151–200 lines, perform an explicit loss test and justify the remaining material. Above 200 lines, assume the skill needs redesign unless removing material would lose required behavior or break self-contained operation.
 - For the loss test, remove each section or instruction in turn and state the observable behavior that would be lost. Delete anything with no material loss.
 - Do not game thinness by collapsing independent obligations into dense prose or moving mandatory instructions into references.
 - Distill external sources into generalizable decision rules. Do not copy source-specific identity, tone, thresholds, workflow machinery, or examples unless they are necessary in this repository.
 - Artifacts and output schemas record reasoning results; they must not substitute for the reasoning method.
 - Add a structured output contract only when a downstream consumer needs stable routing or parsing. Every required field must correspond to an operation the skill actually performed, and non-applicable sections must be omitted.
-- Keep responsibilities separated: skill bodies own reasoning; metadata and agent profiles own invocation, models, tools, and permissions; hooks own enforceable safety; installers own distribution. Do not repeat the same contract across layers unless the redundancy is an intentional safety boundary.
 - Add a reference only when keeping the material in `SKILL.md` would obscure the method. The skill must say when the reference is consumed; remove references whose contract is duplicated in the skill body.
 - Keep harness-specific mechanics out of the other harness's skill.
 - Renames must update every caller and remove the old name unless compatibility is explicitly required.
@@ -49,20 +61,17 @@ Instructions for agents modifying this repository. These rules are repository-sp
 
 ## Validation
 
-- Validate in proportion to the changed behavior.
 - Exercise a changed skill in each affected real harness before claiming it works.
 - Test bundled scripts, hooks, installers, and configuration directly when they change.
 - Verify intentional cross-harness parity directly; do not assume similar files must remain identical.
 - Treat syntax, text assertions, and installer smoke tests as structural evidence only.
-- Add a persistent regression artifact only when a demonstrated recurring failure makes it useful.
-- Do not introduce repository-wide evaluation machinery by default.
+- Add persistent regression or repository-wide evaluation machinery only when a demonstrated recurring failure justifies it.
 
 ## Git
 
 - Work on the current branch by default. Creating a branch or pull request is optional unless the user requests one.
 - Direct commits and pushes to `main` are allowed when explicitly authorized.
 - Issue linkage is optional. Do not require an issue before starting, committing, pushing, or opening a pull request.
-- Prefer conventional commit formatting when practical, but do not block work on it.
 - Commit, push, publish, create issues, or open pull requests only when explicitly authorized.
 
 ## Safety

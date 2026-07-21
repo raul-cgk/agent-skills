@@ -52,7 +52,7 @@ cp -R codex/skills/github-triage ~/.agents/skills/github-triage
 cp -R claude-code/skills/github-triage ~/.claude/skills/github-triage
 ```
 
-Use the installer for `maintainer-orchestrator`. That workflow also needs `github-triage`, `github-autoreview`, custom-agent definitions, and the Claude Code review-command policy hook.
+Use the installer for `maintainer-orchestrator`. That workflow also needs `github-triage`, `github-autoreview`, custom-agent definitions, and the Claude Code review and QA verification-command policy hook.
 
 ## Customize a skill
 

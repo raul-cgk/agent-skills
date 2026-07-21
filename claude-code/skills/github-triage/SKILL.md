@@ -47,20 +47,21 @@ Route an item as ready only when all hold:
 - **Outcome:** the next action and observable completion condition are clear.
 - **Decision completeness:** a worker need not choose product or contract behavior.
 - **Boundaries:** owning surfaces and dependencies are identifiable and bounded.
-- **Authority:** the action fits repository delegation rules.
-- **Proof:** a credible verification path exists.
+- **Authority:** an explicit caller instruction or repository rule authorizes the next action.
+- **Proof plan:** a credible verification path exists.
 - **Risk:** material failure surfaces are known well enough to name review lenses.
 
 Without repository delegation rules, treat only reversible, behavior-preserving, verifiable work as ready. Route user-visible, contract, data, security, infrastructure, or irreversible changes to the owner.
 
 ### Route
 
-- `READY` — passes the readiness test. Name the next action: `IMPLEMENT`, `REVIEW`, `FIX`, or `PROVE`.
+- `READY` — passes the readiness test under identified existing authority; triage never creates or expands authority. Name `IMPLEMENT`, `REVIEW`, `FIX`, or `PROVE`.
 - `REFINE` — missing technical evidence or boundaries that an agent can obtain without an owner decision.
 - `OWNER` — needs product or contract choice, owner-only access, irreversible authority, or an explicit waiver.
 - `DEFER` — stale, duplicate, superseded, invalid, out of scope, or not worth acting on.
 
 Do not use `REFINE` for evidence available through a cheap read-only check in the current pass. Use it when the investigation exceeds triage scope or needs dedicated work.
+Use `REFINE` when `FIX` or `PROVE` lacks an identifiable candidate SHA. A `REVIEW` without a candidate is issue-only analysis and cannot satisfy a landing gate.
 
 Credential rule:
 
@@ -84,9 +85,11 @@ Action: IMPLEMENT | REVIEW | FIX | PROVE
 Outcome: <observable completion condition>
 Impact: <why the item matters>
 Basis: <verified evidence supporting readiness>
+Authority basis: <caller instruction or repository rule>
+Candidate: <SHA for FIX, REVIEW target, or PROVE; otherwise none>
 Boundaries: <owning surfaces and dependencies>
 Risk: <class and material review lenses>
-Proof: <verification path and known proof dependency>
+Proof plan: <verification path and known proof dependency>
 
 REFINE
 <url> — <title>

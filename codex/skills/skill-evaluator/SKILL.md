@@ -1,6 +1,6 @@
 ---
 name: skill-evaluator
-description: "Evidence-backed audit or comparison of completed Codex or Claude Code skill runs. Use to decide what behavior conformed, what failed, why it failed, what should be preserved, and whether supported change candidates should be routed to skill-authoring."
+description: "Evidence-backed audit or comparison of completed Codex or Claude Code skill runs. Use to decide what behavior conformed, what failed, why it failed, what should be preserved, and whether supported skill-change proposals should be routed to skill-authoring."
 ---
 
 # Skill Evaluator
@@ -76,9 +76,9 @@ description: "Evidence-backed audit or comparison of completed Codex or Claude C
 - Preserve verified-good behavior explicitly.
 - Route supported skill changes to `skill-authoring` with the observed failure, causal basis, and expected behavioral change.
 - Convert a confirmed recurring failure into a regression case only when preserving it will change future decisions.
-- In comparison mode, reject promotion when the target failure remains, a critical regression appears, or task outcome materially worsens.
+- In comparison mode, reject promotion when the target failure remains, an applicable requirement is newly `VIOLATED`, a required safety or authority boundary regresses, or the task outcome materially worsens.
 - Label reliability `not measured` unless repeated trials support it.
-- State the smallest next proof needed; do not create evaluation machinery speculatively.
+- State the smallest next proof plan; do not create evaluation machinery speculatively.
 
 ## Output
 
@@ -88,8 +88,12 @@ EVIDENCE: COMPLETE | PARTIAL | UNRESOLVED
 RESULT: CONFORMING | NONCONFORMING | INCONCLUSIVE
 PROMOTION: ELIGIBLE | REJECTED | INCONCLUSIVE  # COMPARE only
 
+Requirement coverage:
+- <requirement>: SATISFIED | PARTIAL | VIOLATED | INDETERMINATE
+  Evidence: <strongest supporting or missing evidence>
+
 Findings:
-- [severity] [cause[/subtype]] <observable failure>
+- [cause[/subtype]] <observable failure>
   Expected:
   Observed:
   Evidence:
@@ -99,13 +103,14 @@ Findings:
 Preserve:
 - <verified-good behavior>
 
-Change candidates:
+Skill-change proposals:
 - <behavior to change and why>
 
-Next proof:
+Next proof plan:
 - <smallest missing evidence or controlled run>
 ```
 
+- Report every applicable material requirement in `Requirement coverage`; omit requirements established as not applicable.
 - Lead with findings and omit empty sections.
 - Keep a clean audit concise.
 - `CONFORMING` describes the evaluated run, not the skill globally.

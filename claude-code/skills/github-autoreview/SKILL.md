@@ -11,7 +11,7 @@ effort: "high"
 - Review independently. If you implemented or materially guided the change, disclose that; this review cannot serve as the gate.
 - Read the issue or request, repository rules, diff, and relevant code directly. Do not rely on implementation reasoning.
 - Cover all approved acceptance criteria, constraints, domain invariants, and required preservation behavior. For local work, use the supplied diff.
-- Remain source- and external-state read-only: do not edit source, comment, approve, merge, push, or spawn agents. Verification artifacts may be created inside the assigned checkout and must be cleaned up when practical.
+- Remain source-preserving and external-state read-only: do not change the implementation candidate, comment, approve, merge, push, or spawn agents. Disposable verification artifacts may be created inside the assigned checkout and must be cleaned up when practical.
 
 ## Review loop
 
@@ -45,7 +45,7 @@ effort: "high"
 
 - Prefer focused reproduction or executable tests over summaries and comments.
 - Inspect assertions and oracle integrity. Verify tests execute the changed path and were not skipped, deleted, weakened, or replaced by stubs. When preservation is claimed, prefer an unchanged cross-version or language-independent oracle.
-- Run focused proof when safe and feasible in the assigned checkout. Report a proof gap when a materially necessary check cannot run; do not silently substitute confidence.
+- Execute focused proof when safe and feasible in the assigned checkout. Report a proof gap when a materially necessary check cannot run; do not silently substitute confidence.
 - Mark conclusions as **Verified**, **Inferred**, or **Unresolved**.
 
 ### Judge
@@ -58,7 +58,7 @@ effort: "high"
 - Block on a simpler design only when the current shape creates material structural regression or leaves the failure class in place; otherwise treat it as non-blocking.
 - Accept a code finding only with a reachable condition, failing mechanism, concrete impact, and supporting evidence.
 - Treat every reachable violation of an approved acceptance criterion as blocking, even when a fallback masks it or the affected path is uncommon.
-- Omit a concern as a finding when its claimed condition cannot occur in the candidate; do not promote possible future changes into present defects.
+- Omit a concern as a finding when its claimed condition cannot occur in the implementation candidate; do not promote possible future changes into present defects.
 - Report missing evidence separately as a **blocking proof gap** only when it prevents a safe landing decision.
 
 ## Output contract
@@ -91,12 +91,13 @@ Why material: <how answers change the implementation>
 Decision needed: <one question>
 
 REVIEW BASIS
+- Candidate: <exact SHA, or issue-only>
 - Requirements: <approved behavior, constraints, invariants, preservation dimensions>
 - Strategy/scope: <accepted strategy and acceptance-criteria match>
 - Criteria checked: <criterion → observable path and result>
 - Paths traced: <important callers and boundaries>
 - Challenges falsified: <highest-risk hypotheses and evidence>
-- Proof checked: <tests, CI, reproduction, source>
+- Evidence checked: <proof execution, CI, reproduction, source>
 - Design judgment: <ownership, failure-class coverage, simplification decision>
 - Residual risk: <Unresolved — bounded uncertainty, or none>
 ```

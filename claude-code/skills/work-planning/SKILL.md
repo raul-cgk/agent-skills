@@ -13,7 +13,7 @@ Develop an integrated, evidence-grounded plan that makes the whole effort and it
 
 - Keep the work in planning scope until the user authorizes production implementation.
 - Treat the requested solution and current plan as hypotheses.
-- Apply `MAP -> PROBE -> REMAP` with native planning judgment.
+- Apply `MAP -> PROBE -> REMAP`.
 - For clear, bounded work, return a straightforward plan.
 
 ## Map
@@ -21,7 +21,7 @@ Develop an integrated, evidence-grounded plan that makes the whole effort and it
 - State the observable destination and what must remain stable.
 - Inspect relevant repository behavior, boundaries, conventions, dependencies, and proof mechanisms before decomposing work.
 - Establish the owner's starting point: what is understood, known to be unresolved, or recognizable only through examples.
-- Run a breadth-first blindspot pass and surface the major decision clusters together.
+- List all currently material decision clusters before investigating any one deeply.
 - Compare plausible solution shapes when evidence does not support the requested mechanism.
 - Produce an integrated plan early, marking what is established, provisional, and unresolved.
 
@@ -40,8 +40,8 @@ Develop an integrated, evidence-grounded plan that makes the whole effort and it
 - Revise the integrated plan when evidence changes the selected shape, boundaries, sequence, or proof.
 - Distinguish decisions and evidence from assumptions, risks, owner choices, and deferred uncertainty.
 - Decompose only when behavior and architecture are stable enough.
-- Produce the fewest vertical candidates that each deliver and prove an observable capability.
-- Give each candidate an outcome, bounded owning surfaces, true dependencies, material constraints, and a proof path.
+- Produce the fewest vertical plan slices that each deliver and prove an observable capability.
+- Give each plan slice an outcome, bounded owning surfaces, true dependencies, material constraints, and a proof plan.
 - When a material unknown cannot be resolved, return the best-current integrated plan, the exact blocker or owner ask, what it could change, and the next evidence step; leave affected work undecomposed.
 - Defer non-invalidating uncertainty with a conservative response or re-entry trigger.
 - Stop when execution can begin safely and every remaining uncertainty has a conservative response or re-entry trigger.
@@ -55,6 +55,6 @@ Develop an integrated, evidence-grounded plan that makes the whole effort and it
 - Hand approved tracker publication to `github-issues`; do not render or mutate issues in work-planning.
 - Use one canonical record when multi-session continuity would otherwise be lost.
 - Make a requested handoff self-contained.
-- Mark candidate work as pending independent readiness evaluation.
+- Mark each plan slice as pending independent readiness evaluation.
 - Treat execution authority, assignment, and landing as separate decisions.
 - End with the plan when the request is planning-only.

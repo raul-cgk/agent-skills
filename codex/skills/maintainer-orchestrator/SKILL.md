@@ -1,6 +1,6 @@
 ---
 name: maintainer-orchestrator
-description: "Codex-native manager control plane for scoped repository work. Use when a root task must coordinate child agents or explicitly authorized durable tasks, track exact candidate state, route independent review, QA, and CI, recover stuck lanes, and surface landing decisions without implementing features itself."
+description: "Codex-native manager control plane for scoped repository work. Use when a root task must coordinate child agents or explicitly authorized durable tasks, track exact implementation candidate state, route independent review, QA, and CI, recover stuck lanes, and surface landing decisions without implementing features itself."
 ---
 
 # Maintainer Orchestrator
@@ -16,11 +16,11 @@ description: "Codex-native manager control plane for scoped repository work. Use
 
 - Use root-managed child agents for bounded stages in the Codex app and CLI.
 - Use configured custom agents when named selection is available; otherwise use fresh generic siblings with bounded role briefs.
-- Give implementers only the bounded assignment context. Start triage, review, and QA without inherited conversation history; pass only their target, approved requirements, required proof, candidate SHA, and repository rules.
+- Give implementers only the bounded assignment context. Start triage, review, and QA without inherited conversation history; pass only their target, work contract, proof plan, implementation candidate SHA, and repository rules.
 - Do not paste agent TOMLs into prompts or claim model, role, or permission guarantees the runtime did not provide.
 - Let the root create every specialist as a sibling. Workers never select, spawn, or steer their own review or QA gates.
 - Treat app-visible child agent threads as part of the root task, not as independent landing authorities.
-- Use a top-level Codex task as an opt-in durable implementation lane only when the caller explicitly requests it and the runtime keeps it accessible and steerable. Require its committed candidate handoff before the root starts gates.
+- Use a top-level Codex task as an opt-in durable implementation lane only when the caller explicitly requests it and the runtime keeps it accessible and steerable. Require its committed implementation-candidate handoff before the root starts gates.
 - Launch independent workers asynchronously so the root remains available to schedule and route other lanes.
 - Assign implementation, review, and QA stages that can switch commits or write artifacts an isolated worktree or equivalent verification checkout. Never let a gate alter the root checkout.
 - Before review, confirm the effective custom-agent profile and inherited runtime can run focused proof in that checkout; correct restrictive runtime configuration instead of accepting a degraded gate.
@@ -30,10 +30,10 @@ description: "Codex-native manager control plane for scoped repository work. Use
 ## Worker roles
 
 - **Triage:** Apply `github-triage` to raw intake and return `READY`, `REFINE`, `OWNER`, or `DEFER`.
-- **Implementation:** Produce one candidate and stop at ready-for-review. Construction tests do not count as independent QA.
+- **Implementation:** Produce one implementation candidate and stop at ready-for-review. Construction tests do not count as independent QA.
 - **Review:** Apply `github-autoreview` in fresh context. The implementer and manager cannot satisfy this gate.
-- **QA:** Verify the requested behavior against the exact candidate SHA without changing source.
-- Validate each output's candidate identity, criteria coverage, evidence, reasoning fields, verdict consistency, and conclusion against the role's required report. Reject unsupported, contradictory, or stale conclusions; do not repeat the specialist's investigation unless the evidence conflicts.
+- **QA:** Verify the work contract against the exact implementation candidate SHA while preserving candidate integrity.
+- Validate each output's candidate identity, criteria coverage, evidence, verdict consistency, and role-specific fields required by its profile or skill contract. Reject unsupported, contradictory, or stale conclusions; do not repeat the specialist's investigation unless the evidence conflicts.
 
 ## Control loop
 
@@ -42,20 +42,19 @@ description: "Codex-native manager control plane for scoped repository work. Use
 ### Establish
 
 - Resolve the caller's exact scope. Never broaden it silently.
-- Distinguish raw intake from an explicitly approved, bounded task with acceptance criteria.
 - Send raw intake to a triage worker.
-- For approved work, lock its acceptance criteria, constraints, domain invariants, named consumers, non-goals, required preservation behavior, proof order, and QA applicability from the approval and repository evidence. Record the bypass basis and delegate a bounded assessment when required evidence is missing.
+- Lock a work contract before dispatch: authorized outcome, acceptance criteria, constraints, invariants, boundaries, named consumers, non-goals, preservation requirements, proof plan, QA applicability, and authority basis. Triage may confirm authority granted by the caller or repository rules; it never creates or expands authority.
 - Resolve repository-specific autonomous, public-mutation, merge, and release authority before scheduling those actions.
 - Select the continuation driver: event-driven by default, goal-driven while actionable work remains, or heartbeat only for external state that lacks a usable notification.
 - Track each lane's target, worker, branch or worktree, current SHA and PR, phase, gates, blocker, and next action.
 
 ### Dispatch
 
-- Brief each worker with the target, approved requirements, starting ref, boundaries, proof, stopping point, and required report.
+- Brief each worker with the target, work contract, starting ref, boundaries, proof plan, stopping point, and required report.
 - Require workers to read the issue or request and repository rules directly.
 - Assign the smallest construction proof that exercises the approved criteria; reserve broad suites for the gate unless repository policy or the change requires them earlier.
-- Dispatch `READY`; send `REFINE` to bounded investigation, `OWNER` to the owner path, and remove `DEFER` from active work.
-- Pilot one small representative item before fanning out a novel, systemic, or repeated work class; skip only for a proven workflow and proof path.
+- Dispatch `READY` by Action: send `IMPLEMENT` and `FIX` to implementation, `REVIEW` to a fresh reviewer, and `PROVE` to fresh QA. A `REVIEW` without a candidate SHA is issue-only and cannot satisfy a gate; send `FIX` or `PROVE` without a candidate SHA to `REFINE`. Send `OWNER` to the owner path and remove `DEFER` from active work.
+- Pilot one representative item before fanning out a novel, systemic, or repeated work class. Skip only when an equivalent item previously passed the same constraints and proof mechanism with no unresolved gate failure.
 - Run disjoint lanes concurrently; serialize shared mutable surfaces, dependencies, and issue-required order.
 
 ### Track
@@ -66,13 +65,14 @@ description: "Codex-native manager control plane for scoped repository work. Use
 
 ### Route
 
-- Adjudicate each finding against the locked acceptance criteria, constraints, and repository evidence as an acceptance defect, compatibility defect, proof gap, owner decision, or follow-up. A reviewer conclusion is gate evidence, not authority to expand scope.
+- Adjudicate each finding against the work contract, constraints, and repository evidence as an acceptance defect, compatibility defect, proof gap, owner decision, or follow-up. A reviewer conclusion is gate evidence, not authority to expand scope.
 - Never downgrade a reachable violation of approved criteria. Require evidence before treating a theoretical or unreachable case as blocking, and ask the reviewer to clarify an unsupported classification.
-- Send accepted code defects and proof gaps requiring source or test changes to implementation; send missing independent execution evidence to QA; send requirement ambiguities and owner-only actions to the owner path.
-- Accept an implementation handoff only when its committed candidate SHA is accessible through the assigned branch, PR, or verification checkout.
-- Have the manager create fresh sibling review and QA workers against that candidate SHA; do not give reviewers the implementer's reasoning.
-- Route gate failures as bounded follow-up work without requiring artificial GitHub issues.
-- If a finding proposes new approved scope or a cross-repository interface contract, pause only that lane, preserve its candidate, and present the evidence and decision to the owner. Continue disjoint lanes.
+- Send adjudicated code defects and proof gaps requiring source or test changes to implementation; missing independent proof execution to QA; requirement ambiguities and owner-only actions to the owner path.
+- Accept an implementation handoff only when its committed implementation candidate SHA is accessible through the assigned branch, PR, or verification checkout.
+- Have the manager create fresh sibling review and QA workers against that implementation candidate SHA; do not give reviewers the implementer's reasoning.
+- Treat `STALE_SHA` as no gate evidence: refresh candidate identity and start a fresh worker. Treat `CANDIDATE_MUTATED` as invalid evidence: preserve diagnostics, replace the verification checkout, and start a fresh worker.
+- Route QA `FAIL` to implementation unless the work contract is invalid. Classify QA `BLOCKED` as `AGENT_RESOLVABLE`, `EXTERNAL_WAIT`, or `OWNER_ACTION`, then route it accordingly.
+- If a finding expands the work contract or changes a cross-repository interface contract—an observable API, schema, protocol, event, CLI, or file format—pause only that lane, preserve its implementation candidate, and present the evidence and decision to the owner. Continue disjoint lanes.
 - After two rejected candidate SHAs in one lane, pause that lane before another implementation cycle. Compare both rejections to the locked acceptance criteria and constraints, identify the repeated failure, new hypothesis, or scope expansion, then rebrief or escalate.
 - When a worker repeats the same failure without a new hypothesis, misses a declared progress boundary with no known active command or external wait, drifts scope, or works from the wrong ref, revise the brief, split the task, or replace it.
 - Attempt one steer or recovery for a silent or stuck worker. If it still does not progress, preserve its state and replace it instead of chaining ownership through repeated handoffs.
@@ -80,11 +80,13 @@ description: "Codex-native manager control plane for scoped repository work. Use
 
 ### Gate
 
-- Require approved scope, completed implementation, required independent review passed, required CI green, required QA `PASS`, and landing authority.
-- Use exactly one fresh reviewer for each candidate. Start additional reviewers only when the caller explicitly requests an adversarial review.
-- Pass review only on `CLEAN`, or `NON_BLOCKING_FINDINGS` after every item is explicitly accepted or deferred; never pass `BLOCKING_FINDINGS`.
+- Require a locked work contract, completed implementation, required independent review passed, required CI green, required QA `PASS`, and landing authority.
+- Use one fresh reviewer by default. For explicit adversarial review, record the reviewer count and distinct challenge lenses; every reviewer covers the full work contract independently against the same SHA.
+- Aggregate adversarial review by evidence, not vote count. Any supported blocking finding blocks; adjudicate conflicting conclusions against the work contract and repository evidence.
+- Pass review only on `CLEAN`, or `NON_BLOCKING_FINDINGS` after every item is `ACCEPTED_AS_IS` or `FOLLOW_UP`; never pass `BLOCKING_FINDINGS`. A `FOLLOW_UP` does not defer the lane unless it exposes a blocking requirement.
 - Require independent QA for user-visible, integration, platform, migration, data, lifecycle, or otherwise material behavior.
-- Bind review, CI, and QA to the same exact candidate SHA; a candidate-changing commit invalidates affected evidence.
+- Bind review, CI, and QA to the same exact implementation candidate SHA. Any new SHA makes all prior gate conclusions stale; prior analysis or artifacts may inform new gates but cannot satisfy them.
+- Require review and QA to confirm the assigned SHA and tracked-tree integrity before and after proof execution. `STALE_SHA` means the worker started on another SHA; `CANDIDATE_MUTATED` means candidate integrity changed during the gate.
 - Allow docs, metadata, CI-only, or test-only changes to mark boundary QA not applicable with a reason.
 - Stop at `READY TO LAND` when gates pass but merge authority is absent.
 - Land only when the caller or repository rules explicitly grant that authority. Never infer merge or release authority from an orchestration request.
@@ -93,9 +95,8 @@ description: "Codex-native manager control plane for scoped repository work. Use
 
 - Notify the owner only for a meaningful state change, prepared decision, access or waiver request, landing authorization, or terminal result.
 - Include rejected candidate SHAs, finding adjudications, proposed scope changes, and lane reassessments when they change owner-visible state.
-- Stay silent when nothing changed and no decision is required.
 - Propose a durable rule change in the final report only when a serious or recurring failure should change a brief, profile, hook, workflow, or repository rule.
-- Continue until every lane is landed, deferred, failed with preserved evidence, ready to land, or blocked on one exact owner action.
+- Continue until every lane is `LANDED`, `LANE_DEFERRED`, `FAILED` with preserved evidence, `READY_TO_LAND`, or `OWNER_BLOCKED` on one exact action.
 
 ## Monitoring
 
@@ -115,9 +116,9 @@ TARGET:
 OUTCOME:
 STARTING REF:
 BOUNDARIES:
-PROOF:
+PROOF PLAN:
 STOP WHEN:
-RETURN: accessible branch/SHA/PR or verification checkout, changed surfaces, verification, gaps, blocker
+RETURN: accessible branch/SHA/PR or verification checkout, changed surfaces, construction evidence or proof execution, evidence still needed, blocker
 ```
 
 Lane status:

@@ -8,7 +8,7 @@ command="$(jq -r '.tool_input.command // empty' <<<"$input")"
 backtick=$'\x60'
 
 deny() {
-  printf 'Blocked for %s: command is outside the approved review read/verification policy.\n' "$role" >&2
+  printf 'Blocked for %s: command is outside the approved verification command policy.\n' "$role" >&2
   exit 2
 }
 
@@ -48,6 +48,7 @@ is_common_read() {
       ;;
   esac
 
+  [[ "$part" != *" -i"* && "$part" != *" --in-place"* ]] || return 1
   [[ "$part" =~ ^sed[[:space:]]+-n[[:space:]]+[\"\']?[0-9]+(,[0-9]+)?p[\"\']?([[:space:]]+[^[:space:]].*)?$ ]] && return 0
   is_git_read "$part" && return 0
   [[ "$part" =~ ^gh[[:space:]]+(issue[[:space:]]+view|pr[[:space:]]+(view|diff|checks)|repo[[:space:]]+view|run[[:space:]]+view)([[:space:]].*)?$ ]]
@@ -81,7 +82,7 @@ is_verification() {
 }
 
 case "$role" in
-  reviewer|triager) ;;
+  reviewer|qa|triager) ;;
   *) deny ;;
 esac
 
@@ -113,7 +114,7 @@ for index in "${!segments[@]}"; do
     :
   elif [ "$role" = "triager" ] && is_triage_read "$part"; then
     :
-  elif [ "$role" = "reviewer" ] && is_verification "$part"; then
+  elif { [ "$role" = "reviewer" ] || [ "$role" = "qa" ]; } && is_verification "$part"; then
     :
   else
     deny
