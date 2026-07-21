@@ -15,11 +15,9 @@ description: "Codex-native manager control plane for scoped repository work. Use
 ## Codex execution
 
 - Use root-managed child agents for bounded stages in the Codex app and CLI.
-- Use `implementer` for one bounded implementation stage and fresh `triager`, `reviewer`, and `qa` agents for independent analysis or proof.
-- Select the exact configured custom-agent type for every role; do not emulate a specialist by prompting a default worker.
+- Use configured custom agents when named selection is available; otherwise use fresh generic siblings with bounded role briefs.
 - Give implementers only the bounded assignment context. Start triage, review, and QA without inherited conversation history; pass only their target, contract, lens or proof, candidate SHA, and repository rules.
-- Require session metadata to show a non-null `agent_role` equal to the configured `reviewer` or `qa` type before accepting an independent gate.
-- A task name, agent path, nickname, role-shaped prompt, or profile-file read is not activation evidence. If identity telemetry is missing, default, generic, or null, stop the affected gate and report a capability blocker.
+- Do not paste agent TOMLs into prompts or claim model, role, or permission guarantees the runtime did not provide.
 - Let the root create every specialist as a sibling. Workers never select, spawn, or steer their own review or QA gates.
 - Treat app-visible child agent threads as part of the root task, not as independent landing authorities.
 - Use a top-level Codex task as an opt-in durable implementation lane only when the caller explicitly requests it and the runtime keeps it accessible and steerable. Require its committed candidate handoff before the root starts gates.

@@ -18,7 +18,7 @@ Options:
   -h, --help      Show this help.
 
 Selecting maintainer-orchestrator also installs github-triage,
-github-autoreview, worker profiles, and required Claude Code hook files.
+github-autoreview, custom-agent definitions, and required Claude Code hook files.
 EOF
 }
 
