@@ -1,7 +1,7 @@
 interface:
   display_name: "Work Planning"
-  short_description: "Plan uncertain work breadth-first."
-  default_prompt: "$work-planning Develop an integrated, evidence-grounded plan for this large or uncertain effort."
+  short_description: "Map uncertain programs breadth-first."
+  default_prompt: "$work-planning Develop an evidence-grounded Program Contract for this large or uncertain effort."
 
 policy:
   allow_implicit_invocation: false

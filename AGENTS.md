@@ -18,6 +18,7 @@ Use this map when changing connected skills. It is an authoring consistency cont
 
 `intake → planning when needed → issue → triage → work contract → implementation candidate → review/QA/CI → gate → landing/reporting`
 
+- A **Program Contract** is the optional canonical planning basis for a multi-session or decomposed program: destination, boundaries and principles, decision state and rationale, integrated program map, current position, unresolved owner choices, validation strategy, risks, and re-entry triggers. When present, its proposed slices supply semantic context to `work-contract`; when absent, `work-contract` reconstructs what it needs from a bounded feature, lightweight plan or specification, or ordinary issue. No downstream skill may require planning markers, IDs, hidden artifacts, or an invocation chain. A Program Contract does not certify readiness, create Work Contracts, or grant authority.
 - A **plan slice** is a proposed vertical unit of work. It is not ready or authorized work.
 - An **issue contract** records the outcome, boundaries, decisions, dependencies, acceptance criteria, and proof plan. Creating it does not certify readiness.
 - **Triage** classifies an item as `READY`, `REFINE`, `OWNER`, or `DEFER`. A `READY` result identifies the next operation: `IMPLEMENT`, `FIX`, `REVIEW`, or `PROVE`. It means that operation is actionable under authority already granted by the caller or repository rules; triage cannot grant additional authority.
