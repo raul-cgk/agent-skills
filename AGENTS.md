@@ -16,13 +16,16 @@ Instructions for agents modifying this repository. These rules are repository-sp
 
 Use this map when changing connected skills. It is an authoring consistency contract, not a shared runtime dependency; each installed skill must remain self-contained.
 
-`intake → planning when needed → issue → triage → work contract → implementation candidate → review/QA/CI → gate → landing/reporting`
+`intake → planning when needed → Work Contract → implementation candidate → review/QA/CI → gate → landing/reporting`
+
+Arbitrary GitHub intake may enter through triage: `READY` passes its current execution basis to the named operation, `NEEDS_CONTRACT` routes agent-resolvable contract construction, `OWNER` routes owner-only needs, and `DEFER` leaves active work.
 
 - A **Program Contract** is the optional canonical planning basis for a multi-session or decomposed program: destination, boundaries and principles, decision state and rationale, integrated program map, current position, unresolved owner choices, validation strategy, risks, and re-entry triggers. When present, its proposed slices supply semantic context to `work-contract`; when absent, `work-contract` reconstructs what it needs from a bounded feature, lightweight plan or specification, or ordinary issue. No downstream skill may require planning markers, IDs, hidden artifacts, or an invocation chain. A Program Contract does not certify readiness, create Work Contracts, or grant authority.
 - A **plan slice** is a proposed vertical unit of work. It is not ready or authorized work.
-- An **issue contract** records the outcome, boundaries, decisions, dependencies, acceptance criteria, and proof plan. Creating it does not certify readiness.
-- **Triage** classifies an item as `READY`, `REFINE`, `OWNER`, or `DEFER`. A `READY` result identifies the next operation: `IMPLEMENT`, `FIX`, `REVIEW`, or `PROVE`. It means that operation is actionable under authority already granted by the caller or repository rules; triage cannot grant additional authority.
-- A **work contract** is the authorized execution basis: outcome, acceptance criteria, constraints, invariants, boundaries, consumers, non-goals, preservation requirements, proof plan, QA applicability, and authority basis.
+- A **Work Contract** is the complete semantic execution basis for one lane: outcome, acceptance criteria, constraints, invariants, boundaries, consumers, non-goals, preservation requirements, dependencies, proof plan, QA applicability, and authority basis. It may be expressed in a request, specification, issue, or other artifact; no consumer may require methodology-specific headings, markers, IDs, provenance, or an invocation chain.
+- **Readiness** means an implementer can proceed without material improvisation under authority already granted by the caller or repository rules. It does not require every implementation detail to be prescribed and never creates or expands authority.
+- A **Work Contract graph** is the fewest independently landable per-lane Work Contracts needed for selected work, with complete source-obligation coverage and explicit hierarchy, true prerequisites, related work, and shared-surface scheduling constraints.
+- **Triage** classifies arbitrary GitHub items as `READY`, `NEEDS_CONTRACT`, `OWNER`, or `DEFER`. `READY` passes through the execution basis actually present and names `IMPLEMENT`, `FIX`, `REVIEW`, or `PROVE`; `NEEDS_CONTRACT` routes agent-resolvable grounding, contract construction, or decomposition without requiring any authoring provenance.
 - An **implementation candidate** is one exact commit SHA. Review, QA, and CI evidence apply only to that SHA; a new SHA invalidates every prior gate result.
 - A **proof plan** says how behavior will be checked. **Proof execution** is what was run. **Evidence** is the resulting observation or artifact.
 - A **gate** is the landing decision for one implementation candidate, based on its work contract and same-SHA evidence. Workers produce findings, evidence, and verdicts; the orchestrator adjudicates them and either returns `READY_TO_LAND` or routes the failure.

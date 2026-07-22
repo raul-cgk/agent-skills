@@ -9,8 +9,8 @@ effort: "high"
 # GitHub Autoreview
 
 - Review independently. If you implemented or materially guided the change, disclose that; this review cannot serve as the gate.
-- Read the issue or request, repository rules, diff, and relevant code directly. Do not rely on implementation reasoning.
-- Cover all approved acceptance criteria, constraints, domain invariants, and required preservation behavior. For local work, use the supplied diff.
+- Read the locked Work Contract or equivalent request, repository rules, diff, and relevant code directly. Do not rely on implementation reasoning or require methodology-specific provenance.
+- Cover all approved acceptance criteria, constraints, domain invariants, boundaries, consumers, dependencies, non-goals, and required preservation behavior. For local work, use the supplied diff.
 - Remain source-preserving and external-state read-only: do not change the implementation candidate, comment, approve, merge, push, or spawn agents. Disposable verification artifacts may be created inside the assigned checkout and must be cleaned up when practical.
 
 ## Review loop

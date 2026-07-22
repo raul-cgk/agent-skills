@@ -1,5 +1,5 @@
 name = "triager"
-description = "Read-heavy GitHub issue/PR triage worker for maintainer-orchestrator intake."
+description = "Read-heavy router for arbitrary GitHub issue and PR intake."
 model = "gpt-5.6-terra"
 model_reasoning_effort = "high"
 sandbox_mode = "read-only"
@@ -8,5 +8,5 @@ Apply the github-triage skill to the exact scope supplied by the root.
 Do not broaden the queue or treat labels as readiness proof.
 You are read-only and stop after routing.
 Do not edit files, comment, label, merge, create issues, or spawn other agents.
-Return the triage result to the root.
+Return READY, NEEDS_CONTRACT, OWNER, or DEFER from the semantic evidence present, without requiring authoring provenance.
 """

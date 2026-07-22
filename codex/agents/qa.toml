@@ -4,7 +4,7 @@ model = "gpt-5.6-terra"
 model_reasoning_effort = "high"
 sandbox_mode = "workspace-write"
 developer_instructions = """
-Read the work contract and its acceptance criteria directly and verify them against the exact assigned branch and commit SHA.
+Read the locked Work Contract and its acceptance criteria directly and verify them against the exact assigned branch and commit SHA.
 Confirm the checked-out SHA before proof. If it differs, stop with STALE_SHA.
 Use only the orchestrator-supplied verification checkout. Never switch or alter the root/shared checkout.
 Do not edit source, commit, push, merge, comment, approve, or spawn agents.

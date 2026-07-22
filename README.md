@@ -10,21 +10,23 @@ Each skill is available in native Claude Code and Codex formats. Every skill fol
 |---|---|
 | [`skill-authoring`](codex/skills/skill-authoring/SKILL.md) | Creating or materially redesigning a thin, reasoning-first agent skill |
 | [`work-planning`](codex/skills/work-planning/SKILL.md) | Mapping large or uncertain programs into evidence-grounded Program Contracts and pending-readiness slices |
-| [`github-issues`](codex/skills/github-issues/SKILL.md) | Authoring and publishing bounded GitHub issues or dependency-linked issue sets |
-| [`github-triage`](codex/skills/github-triage/SKILL.md) | Classifying GitHub issues and checking whether they are ready for autonomous work |
+| [`work-contract`](codex/skills/work-contract/SKILL.md) | Resolving readiness and compiling bounded work into complete per-lane Work Contracts, with optional GitHub publication |
+| [`github-triage`](codex/skills/github-triage/SKILL.md) | Routing arbitrary GitHub issues and PRs by the execution basis and evidence actually present |
 | [`maintainer-orchestrator`](codex/skills/maintainer-orchestrator/SKILL.md) | Managing worker lanes, independent review and QA, CI, recovery, and landing decisions without implementing in root |
 | [`github-autoreview`](codex/skills/github-autoreview/SKILL.md) | Reviewing a change independently with root-cause and scope evidence |
 | [`skill-evaluator`](codex/skills/skill-evaluator/SKILL.md) | Auditing completed skill runs, diagnosing causes, and comparing controlled trials |
 
 The table links to the Codex versions. Matching Claude Code versions live under [`claude-code/skills/`](claude-code/skills/).
 
+Skills compose through semantic contracts rather than required invocation chains. `work-contract` can start from a bounded request, lightweight plan, selected Program Contract slice, or existing issue set; downstream consumers judge the resulting execution basis without requiring skill-specific markers or provenance.
+
 ## Quick start
 
 Install one skill:
 
 ```bash
-./install.sh codex github-triage
-./install.sh claude github-triage
+./install.sh codex work-contract
+./install.sh claude work-contract
 ```
 
 Install every skill for both harnesses:
@@ -48,8 +50,8 @@ Unchanged copies and matching development links are left alone. Use `--replace` 
 An ordinary skill can be copied directly from its harness folder:
 
 ```bash
-cp -R codex/skills/github-triage ~/.agents/skills/github-triage
-cp -R claude-code/skills/github-triage ~/.claude/skills/github-triage
+cp -R codex/skills/work-contract ~/.agents/skills/work-contract
+cp -R claude-code/skills/work-contract ~/.claude/skills/work-contract
 ```
 
 Use the installer for `maintainer-orchestrator`. That workflow also needs `github-triage`, `github-autoreview`, custom-agent definitions, and the Claude Code review and QA verification-command policy hook.
@@ -70,8 +72,8 @@ To change a skill:
 While developing, install links so repository edits take effect immediately:
 
 ```bash
-./install.sh codex github-triage --dev-link
-./install.sh claude github-triage --dev-link
+./install.sh codex work-contract --dev-link
+./install.sh claude work-contract --dev-link
 ```
 
 ## Repository structure

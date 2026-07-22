@@ -38,11 +38,11 @@ done
 
 all_skills=(
   github-autoreview
-  github-issues
   github-triage
   maintainer-orchestrator
   skill-authoring
   skill-evaluator
+  work-contract
   work-planning
 )
 

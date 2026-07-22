@@ -1,0 +1,7 @@
+interface:
+  display_name: "Work Contract"
+  short_description: "Compile ready work into executable contracts."
+  default_prompt: "$work-contract Resolve readiness and compile this bounded work into the fewest complete per-lane Work Contracts."
+
+policy:
+  allow_implicit_invocation: true

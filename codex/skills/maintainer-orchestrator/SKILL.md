@@ -16,7 +16,7 @@ description: "Codex-native manager control plane for scoped repository work. Use
 
 - Use root-managed child agents for bounded stages in the Codex app and CLI.
 - Use configured custom agents when named selection is available; otherwise use fresh generic siblings with bounded role briefs.
-- Give implementers only the bounded assignment context. Start triage, review, and QA without inherited conversation history; pass only their target, work contract, proof plan, implementation candidate SHA, and repository rules.
+- Give implementers only the bounded assignment context. Start triage, review, and QA without inherited conversation history; pass only their target, locked Work Contract, proof plan, implementation candidate SHA, and repository rules.
 - Do not paste agent TOMLs into prompts or claim model, role, or permission guarantees the runtime did not provide.
 - Let the root create every specialist as a sibling. Workers never select, spawn, or steer their own review or QA gates.
 - Treat app-visible child agent threads as part of the root task, not as independent landing authorities.
@@ -29,7 +29,7 @@ description: "Codex-native manager control plane for scoped repository work. Use
 
 ## Worker roles
 
-- **Triage:** Apply `github-triage` to raw intake and return `READY`, `REFINE`, `OWNER`, or `DEFER`.
+- **Triage:** Apply `github-triage` to raw intake and return `READY`, `NEEDS_CONTRACT`, `OWNER`, or `DEFER`.
 - **Implementation:** Produce one implementation candidate and stop at ready-for-review. Construction tests do not count as independent QA.
 - **Review:** Apply `github-autoreview` in fresh context. The implementer and manager cannot satisfy this gate.
 - **QA:** Verify the work contract against the exact implementation candidate SHA while preserving candidate integrity.
@@ -42,8 +42,9 @@ description: "Codex-native manager control plane for scoped repository work. Use
 ### Establish
 
 - Resolve the caller's exact scope. Never broaden it silently.
-- Send raw intake to a triage worker.
-- Lock a work contract before dispatch: authorized outcome, acceptance criteria, constraints, invariants, boundaries, named consumers, non-goals, preservation requirements, proof plan, QA applicability, and authority basis. Triage may confirm authority granted by the caller or repository rules; it never creates or expands authority.
+- Consume a complete current execution basis directly, regardless of whether it came from a request, specification, issue, or Work Contract authoring workflow. Send raw, incomplete, external, or stale GitHub intake to triage.
+- Lock one Work Contract per lane before dispatch: authorized outcome, acceptance criteria, constraints, invariants, boundaries, named consumers, non-goals, preservation requirements, dependencies, proof plan, QA applicability, and authority basis. Do not require methodology-specific headings, markers, IDs, or provenance.
+- Route missing or stale agent-resolvable contract construction to `NEEDS_CONTRACT`; route missing owner judgment or authority to `OWNER`. Consume the completed basis when it returns instead of reconstructing it in the orchestrator.
 - Resolve repository-specific autonomous, public-mutation, merge, and release authority before scheduling those actions.
 - Select the continuation driver: event-driven by default, goal-driven while actionable work remains, or heartbeat only for external state that lacks a usable notification.
 - Track each lane's target, worker, branch or worktree, current SHA and PR, phase, gates, blocker, and next action.
@@ -53,7 +54,7 @@ description: "Codex-native manager control plane for scoped repository work. Use
 - Brief each worker with the target, work contract, starting ref, boundaries, proof plan, stopping point, and required report.
 - Require workers to read the issue or request and repository rules directly.
 - Assign the smallest construction proof that exercises the approved criteria; reserve broad suites for the gate unless repository policy or the change requires them earlier.
-- Dispatch `READY` by Action: send `IMPLEMENT` and `FIX` to implementation, `REVIEW` to a fresh reviewer, and `PROVE` to fresh QA. A `REVIEW` without a candidate SHA is issue-only and cannot satisfy a gate; send `FIX` or `PROVE` without a candidate SHA to `REFINE`. Send `OWNER` to the owner path and remove `DEFER` from active work.
+- Dispatch `READY` by Action: send `IMPLEMENT` and `FIX` to implementation, `REVIEW` to a fresh reviewer, and `PROVE` to fresh QA. A `REVIEW` without a candidate SHA is issue-only and cannot satisfy a gate; send `FIX` or `PROVE` without a candidate SHA to `NEEDS_CONTRACT`. Keep `NEEDS_CONTRACT` out of execution until its basis is complete, send `OWNER` to the owner path, and remove `DEFER` from active work.
 - Pilot one representative item before fanning out a novel, systemic, or repeated work class. Skip only when an equivalent item previously passed the same constraints and proof mechanism with no unresolved gate failure.
 - Run disjoint lanes concurrently; serialize shared mutable surfaces, dependencies, and issue-required order.
 
@@ -72,6 +73,7 @@ description: "Codex-native manager control plane for scoped repository work. Use
 - Have the manager create fresh sibling review and QA workers against that implementation candidate SHA; do not give reviewers the implementer's reasoning.
 - Treat `STALE_SHA` as no gate evidence: refresh candidate identity and start a fresh worker. Treat `CANDIDATE_MUTATED` as invalid evidence: preserve diagnostics, replace the verification checkout, and start a fresh worker.
 - Route QA `FAIL` to implementation unless the work contract is invalid. Classify QA `BLOCKED` as `AGENT_RESOLVABLE`, `EXTERNAL_WAIT`, or `OWNER_ACTION`, then route it accordingly.
+- When repository or gate evidence invalidates the locked Work Contract, pause the lane and route agent-resolvable reconstruction to `NEEDS_CONTRACT` or owner-only changes to `OWNER`; do not silently repair its requirements.
 - If a finding expands the work contract or changes a cross-repository interface contract—an observable API, schema, protocol, event, CLI, or file format—pause only that lane, preserve its implementation candidate, and present the evidence and decision to the owner. Continue disjoint lanes.
 - After two rejected candidate SHAs in one lane, pause that lane before another implementation cycle. Compare both rejections to the locked acceptance criteria and constraints, identify the repeated failure, new hypothesis, or scope expansion, then rebrief or escalate.
 - When a worker repeats the same failure without a new hypothesis, misses a declared progress boundary with no known active command or external wait, drifts scope, or works from the wrong ref, revise the brief, split the task, or replace it.
@@ -113,10 +115,8 @@ Worker brief:
 
 ```text
 TARGET:
-OUTCOME:
+WORK CONTRACT: <complete semantic execution basis or exact source>
 STARTING REF:
-BOUNDARIES:
-PROOF PLAN:
 STOP WHEN:
 RETURN: accessible branch/SHA/PR or verification checkout, changed surfaces, construction evidence or proof execution, evidence still needed, blocker
 ```
