@@ -12,6 +12,17 @@ Instructions for agents modifying this repository. These rules are repository-sp
 - Preserve harness-native behavior; Claude and Codex versions do not need identical skill bodies.
 - When a reference must remain identical across harnesses, keep one copy in each skill and add or preserve a parity assertion.
 
+## Codex custom agents
+
+- Select a configured custom agent through the exact `agent_type`; `task_name` labels the child thread and does not select or prove its role.
+- Pass `fork_turns: "none"` whenever selecting a different custom `agent_type`. An omitted value defaults to full-history behavior and is incompatible with changing the child role.
+- Treat the custom-agent TOML as authoritative for model, reasoning effort, developer instructions, sandbox defaults, nickname candidates, and other role configuration. Do not duplicate its developer instructions in the spawn message.
+- Pass only the bounded assignment and evidence required by the child role.
+- Never emulate a required custom role with a default or generic child. If the role is absent from the tool schema, rejected, or cannot load, stop the affected work and report the exact capability blocker.
+- When role metadata is visible, require it to match the requested role. When it is not visible, a successful spawn using the exact `agent_type` is sufficient activation evidence because unknown or unloadable roles fail the call.
+- Keep orchestrated custom agents at root → worker unless a workflow explicitly defines and validates another topology.
+- Test changed custom-agent workflows with real exact-role spawns and distinguish tool or session metadata from fields merely read from TOML.
+
 ## Connected workflow contract
 
 Use this map when changing connected skills. It is an authoring consistency contract, not a shared runtime dependency; each installed skill must remain self-contained.

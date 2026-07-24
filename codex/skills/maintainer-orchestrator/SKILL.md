@@ -15,9 +15,12 @@ description: "Codex-native manager control plane for scoped repository work. Use
 ## Codex execution
 
 - Use root-managed child agents for bounded stages in the Codex app and CLI.
-- Use configured custom agents when named selection is available; otherwise use fresh generic siblings with bounded role briefs.
+- Select the configured custom-agent type for every specialist stage: implementation uses `agent_type: "implementer"`, triage uses `agent_type: "triager"`, review uses `agent_type: "reviewer"`, and QA uses `agent_type: "qa"`.
+- Pass `fork_turns: "none"` on every specialist spawn so each worker starts independently without the root conversation. Use a distinct `task_name` only as the child-thread label; it does not select or prove the agent type.
 - Give implementers only the bounded assignment context. Start triage, review, and QA without inherited conversation history; pass only their target, locked Work Contract, proof plan, implementation candidate SHA, and repository rules.
-- Do not paste agent TOMLs into prompts or claim model, role, or permission guarantees the runtime did not provide.
+- Treat the selected custom-agent TOML as authoritative for model, reasoning effort, developer instructions, sandbox defaults, nickname candidates, and other role configuration. Do not paste or restate its developer instructions in the child message.
+- When child metadata exposes the configured role, require it to match the requested `agent_type`. When role metadata is not visible, treat a successful spawn with the exact `agent_type` as activation evidence because an unknown or unloadable configured role must fail the spawn.
+- Never emulate a required specialist by prompting a default or generic child. If the runtime does not expose the exact `agent_type`, rejects it, or cannot load its configuration, stop the affected lane and report the unavailable role and exact spawn or load failure as a capability blocker.
 - Let the root create every specialist as a sibling. Workers never select, spawn, or steer their own review or QA gates.
 - Treat app-visible child agent threads as part of the root task, not as independent landing authorities.
 - Use a top-level Codex task as an opt-in durable implementation lane only when the caller explicitly requests it and the runtime keeps it accessible and steerable. Require its committed implementation-candidate handoff before the root starts gates.
