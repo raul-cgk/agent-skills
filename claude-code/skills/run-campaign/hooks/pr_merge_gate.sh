@@ -44,7 +44,7 @@ done
 
 deny() {
   echo "MERGE BLOCKED by pr_merge_gate: $1" >&2
-  echo "Rule: a merge needs 'Review verdict: APPROVE <head-sha>' posted on the PR by a fresh reviewer for the CURRENT head commit, plus the '## Local validation' block in the PR body. Run the reviewer on this commit (operating brief, appendix B), let it post the verdict, then retry. Hook: ~/.claude/hooks/pr_merge_gate.sh" >&2
+  echo "Rule: a merge needs 'Review verdict: APPROVE <head-sha>' posted on the PR by a fresh reviewer for the CURRENT head commit, plus the '## Local validation' block in the PR body. Run the reviewer on this commit (operating brief, appendix B), let it post the verdict, then retry. Hook: ~/.claude/skills/run-campaign/hooks/pr_merge_gate.sh" >&2
   exit 2
 }
 
