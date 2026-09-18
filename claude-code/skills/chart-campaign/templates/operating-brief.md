@@ -148,7 +148,9 @@ to the map's Decisions so far before doing anything else.
   unrelated sessions and other worktrees see no injection and no merge gate.
 - Both also require this file and switch themselves off after the `inject:until` date at the
   top. Retiring the campaign (the exit ticket) records the after-state in the ground-truth
-  document, moves this file to `docs/working/archive/`, and closes the map.
+  document, removes every lane, probe and reviewer worktree whose work has landed (clean
+  tree, head or PR merged; the root's own worktree last), moves this file to
+  `docs/working/archive/`, and closes the map.
 
 ## Evidence and safety
 

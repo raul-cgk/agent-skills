@@ -139,7 +139,9 @@ to the map's Decisions so far before doing anything else.
 - Codex sessions have no injection or merge-gate hook; the rules above bind regardless, and the
   root re-reads this file after every compaction.
 - Retiring the campaign (the exit ticket) records the after-state in the ground-truth document,
-  moves this file to `docs/working/archive/`, and closes the map.
+  removes every lane, probe and reviewer worktree whose work has landed (clean tree, head or
+  PR merged; the root's own worktree last), moves this file to `docs/working/archive/`, and
+  closes the map.
 
 ## Evidence and safety
 

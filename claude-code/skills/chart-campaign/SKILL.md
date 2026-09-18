@@ -37,6 +37,7 @@ Rules:
 - A question you can state precisely becomes a ticket even if blocked. What you cannot phrase sharply stays under "Not yet specified"; do not pre-slice fog.
 - Never ask the owner to decide on a fact nobody has measured. Put a probe in front of the decision.
 - A `Lane:` contract states only facts verified in this session. Invented identifiers and remembered numbers are the most expensive failure here.
+- Every map ends with one `Ops:` exit ticket, blocked by everything else: verify the destination's checks, record the after-state in the ground-truth document, remove the landed worktrees, archive the brief, close the map.
 - Blocking uses the tracker's native relationship. Use only board fields and values that already exist; do not invent labels.
 
 ## 4. Write the map and the brief

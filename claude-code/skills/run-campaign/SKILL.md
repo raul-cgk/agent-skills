@@ -10,7 +10,7 @@ Outcome: the frontier advances every sitting, every decision and state change is
 
 The operating brief is the process; follow it and do not improvise process. When no brief exists, use the generic sections of the `chart-campaign` operating-brief template as defaults and say so.
 
-This folder also carries the two user-level hooks the brief relies on (`hooks/campaign_brief_inject.sh` re-injects the brief on session start and after compaction; `hooks/pr_merge_gate.sh` refuses `gh pr merge` without a reviewer verdict on the head commit) and `scripts/agent-worktree`, which creates the per-lane worktrees. Install them by hand into `~/.claude/hooks/` and `~/.claude/settings.json`; both hooks act only inside a worktree carrying the campaign marker.
+This folder also carries the two user-level hooks the brief relies on (`hooks/campaign_brief_inject.sh` re-injects the brief on session start and after compaction; `hooks/pr_merge_gate.sh` refuses `gh pr merge` without a reviewer verdict on the head commit), `scripts/agent-worktree`, which creates the per-lane worktrees, and `scripts/campaign-worktree-sweep`, which removes worktrees whose work has landed. Register the two hooks in `~/.claude/settings.json` (SessionStart and PreToolUse on Bash) pointing at this installed folder; both act only inside a worktree carrying the campaign marker.
 
 ## Open a sitting
 
@@ -45,4 +45,5 @@ This folder also carries the two user-level hooks the brief relies on (`hooks/ca
 - Print the lane table (ticket, phase, head SHA, gate, blocker, next) after a lane changes state, not otherwise. When one cell changed, say which.
 - A sitting ends when the owner says so, not when you run out of autonomous work.
 - Close: a state comment on every touched ticket; a closing comment on the map with the frontier, in-flight SHAs and what is waiting on whom; the ground-truth document's unknowns register updated for anything resolved. Nothing lives only in chat.
+- Worktrees are disposable once their work lands. Remove a lane, probe or reviewer worktree when its PR merges; at retirement sweep the rest with `scripts/campaign-worktree-sweep <repo> <base> remove` (clean tree and merged head only), leaving the root's own worktree for last and never touching a dirty tree or another harness's worktrees.
 - When context is about to compact, give the owner the compaction note that preserves roles, owner rules, lane state and the hook rules.

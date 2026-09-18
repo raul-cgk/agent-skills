@@ -45,4 +45,5 @@ Codex has no session-start injection or merge-gate hook. Read the brief in full 
 - Print the lane table (ticket, phase, head SHA, gate, blocker, next) after a lane changes state, not otherwise. When one cell changed, say which.
 - A sitting ends when the owner says so, not when you run out of autonomous work.
 - Close: a state comment on every touched ticket; a closing comment on the map with the frontier, in-flight SHAs and what is waiting on whom; the ground-truth document's unknowns register updated for anything resolved. Nothing lives only in chat.
+- Worktrees are disposable once their work lands. Remove a lane, probe or reviewer worktree when its PR merges; at retirement sweep the rest (clean tree and merged head only), leaving the root's own worktree for last and never touching a dirty tree or another harness's worktrees.
 - When context is about to compact, give the owner the compaction note that preserves roles, owner rules, lane state and the hook rules.
