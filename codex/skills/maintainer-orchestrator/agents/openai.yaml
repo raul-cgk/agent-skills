@@ -1,7 +1,0 @@
-interface:
-  display_name: "Maintainer Orchestrator"
-  short_description: "Coordinate workers and gates without implementing in root."
-  default_prompt: "$maintainer-orchestrator Coordinate this scoped work through independent implementation, review, QA, and landing gates."
-
-policy:
-  allow_implicit_invocation: true

@@ -1,7 +1,7 @@
 interface:
   display_name: "Github Triage"
-  short_description: "Route arbitrary GitHub work by present evidence."
-  default_prompt: "$github-triage Inspect this scoped GitHub queue and route each item as READY, NEEDS_CONTRACT, OWNER, or DEFER."
+  short_description: "Route a scoped GitHub queue by current evidence."
+  default_prompt: "$github-triage Inspect this scoped GitHub queue and route each item as ACT, INVESTIGATE, OWNER, DEFER, or CLOSE_OR_REDIRECT."
 
 policy:
   allow_implicit_invocation: true

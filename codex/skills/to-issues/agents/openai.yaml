@@ -1,0 +1,7 @@
+interface:
+  display_name: "To Issues"
+  short_description: "Shape work into implementation issues."
+  default_prompt: "$to-issues Turn this sufficiently shaped work into the fewest self-contained implementation issues."
+
+policy:
+  allow_implicit_invocation: true

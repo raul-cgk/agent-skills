@@ -8,25 +8,25 @@ Each skill is available in native Claude Code and Codex formats. Every skill fol
 
 | Skill | Use it when |
 |---|---|
+| [`chart-campaign`](codex/skills/chart-campaign/SKILL.md) | Turning a large, foggy effort into a campaign: ground-truth document, map issue with `Decide:`/`Lane:`/`Ops:` sub-issues, operating brief, kickoff prompt |
+| [`run-campaign`](codex/skills/run-campaign/SKILL.md) | Being the root session of a charted campaign: frontier, one worker per lane, fresh reviewers, owner interrupted only for decisions and owner-run steps |
+| [`to-issues`](codex/skills/to-issues/SKILL.md) | Turning a bounded request, plan, or conversation into self-contained implementation issues |
+| [`github-triage`](codex/skills/github-triage/SKILL.md) | Routing a scoped queue of GitHub issues and PRs by the evidence actually present |
+| [`code-change-review`](codex/skills/code-change-review/SKILL.md) | Reviewing a complete change for material correctness, design, test, and preservation problems |
 | [`skill-authoring`](codex/skills/skill-authoring/SKILL.md) | Creating or materially redesigning a thin, reasoning-first agent skill |
-| [`work-planning`](codex/skills/work-planning/SKILL.md) | Mapping large or uncertain programs into evidence-grounded Program Contracts and pending-readiness slices |
-| [`work-contract`](codex/skills/work-contract/SKILL.md) | Resolving readiness and compiling bounded work into complete per-lane Work Contracts, with optional GitHub publication |
-| [`github-triage`](codex/skills/github-triage/SKILL.md) | Routing arbitrary GitHub issues and PRs by the execution basis and evidence actually present |
-| [`maintainer-orchestrator`](codex/skills/maintainer-orchestrator/SKILL.md) | Managing worker lanes, independent review and QA, CI, recovery, and landing decisions without implementing in root |
-| [`github-autoreview`](codex/skills/github-autoreview/SKILL.md) | Reviewing a change independently with root-cause and scope evidence |
 | [`skill-evaluator`](codex/skills/skill-evaluator/SKILL.md) | Auditing completed skill runs, diagnosing causes, and comparing controlled trials |
 
 The table links to the Codex versions. Matching Claude Code versions live under [`claude-code/skills/`](claude-code/skills/).
 
-Skills compose through semantic contracts rather than required invocation chains. `work-contract` can start from a bounded request, lightweight plan, selected Program Contract slice, or existing issue set; downstream consumers judge the resulting execution basis without requiring skill-specific markers or provenance.
+`chart-campaign` and `run-campaign` are two halves of one way of working: a charting session produces the map issue and an operating brief, and a fresh root session runs the campaign from those two artifacts alone. The other skills stand on their own; the campaign's reviewer template points at `code-change-review` when it is installed.
 
 ## Quick start
 
 Install one skill:
 
 ```bash
-./install.sh codex work-contract
-./install.sh claude work-contract
+./install.sh codex to-issues
+./install.sh claude to-issues
 ```
 
 Install every skill for both harnesses:
@@ -50,11 +50,11 @@ Unchanged copies and matching development links are left alone. Use `--replace` 
 An ordinary skill can be copied directly from its harness folder:
 
 ```bash
-cp -R codex/skills/work-contract ~/.agents/skills/work-contract
-cp -R claude-code/skills/work-contract ~/.claude/skills/work-contract
+cp -R codex/skills/to-issues ~/.agents/skills/to-issues
+cp -R claude-code/skills/to-issues ~/.claude/skills/to-issues
 ```
 
-Use the installer for `maintainer-orchestrator`. That workflow also needs `github-triage`, `github-autoreview`, custom-agent definitions, and the Claude Code review and QA verification-command policy hook.
+`run-campaign` (Claude Code) ships two user-level hooks and a worktree script under its own folder. They are not installed automatically: copy them into `~/.claude/hooks/` and register them in `~/.claude/settings.json` as its SKILL.md describes.
 
 ## Customize a skill
 
@@ -72,8 +72,8 @@ To change a skill:
 While developing, install links so repository edits take effect immediately:
 
 ```bash
-./install.sh codex work-contract --dev-link
-./install.sh claude work-contract --dev-link
+./install.sh codex to-issues --dev-link
+./install.sh claude to-issues --dev-link
 ```
 
 ## Repository structure
@@ -81,12 +81,9 @@ While developing, install links so repository edits take effect immediately:
 ```text
 agent-skills/
 ├── claude-code/
-│   ├── skills/
-│   ├── agents/
-│   └── hooks/
+│   └── skills/
 ├── codex/
-│   ├── skills/
-│   └── agents/
+│   └── skills/
 ├── install.sh
 └── AGENTS.md
 ```
@@ -101,8 +98,6 @@ Share the complete harness-specific directory:
 - `codex/skills/<skill>/`
 
 Someone can inspect that directory, download it, and copy it into their harness without resolving repository-level dependencies.
-
-Share `maintainer-orchestrator` through the repository rather than as a lone folder so its installer can include the complete workflow.
 
 ## Contributing
 

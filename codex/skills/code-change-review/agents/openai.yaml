@@ -1,0 +1,7 @@
+interface:
+  display_name: "Code Change Review"
+  short_description: "Find material defects in a complete change."
+  default_prompt: "$code-change-review Review this change for material correctness, design, test, and preservation problems."
+
+policy:
+  allow_implicit_invocation: true

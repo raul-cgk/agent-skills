@@ -1,6 +1,20 @@
 # Skill portfolio redesign
 
-Status: assessment and experimentation plan; no skill disposition is approved by this document.
+Status: the dispositions in the table below were decided on 2026-09-18 from real-use evidence; the sections after it are the earlier assessment plan, kept for context.
+
+## Dispositions (2026-09-18)
+
+Evidence: two campaigns in September 2026 were run with a hand-written operating brief, a map issue with `Decide:`/`Lane:`/`Ops:` sub-issues, plain worker and reviewer agents, and two user-level hooks, after the owner declined the installed orchestration skills as not updated for current models. That method became `chart-campaign` and `run-campaign`.
+
+| Component | Decision | Outcome |
+|---|---|---|
+| `maintainer-orchestrator` | DELETE | replaced by `run-campaign`; the QA gate, triage stage, role profiles and heartbeat loop were never used in practice |
+| `work-planning` | DELETE | replaced by `chart-campaign` (ground truth, destination, breadth-first typed tickets) |
+| `work-contract` | DELETE | replaced by `to-issues` for ordinary issues and by the campaign ticket shapes in `chart-campaign` |
+| `github-autoreview` | DELETE | replaced by `code-change-review` |
+| `github-triage` | KEEP | routing a queue outside a campaign remains a distinct job; the simplified version is adopted |
+| `implementer`, `qa`, `triager`, `reviewer` roles and the verification hook | DELETE | campaigns briefed plain agents from the operating brief's templates |
+| `skill-authoring`, `skill-evaluator` | unchanged | separate task |
 
 ## Purpose
 

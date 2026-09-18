@@ -40,11 +40,11 @@ Instructions for agents modifying this repository. These are repository rules, n
 - Ground a redesign in intended behavior, the current implementation, relevant evidence, and owner judgment. Controlled comparisons are optional diagnostics, not a prerequisite for making a usable improvement.
 - Existing meta-skills such as `skill-authoring` and `skill-evaluator` are themselves under review. They may supply useful context or mechanics, but their current workflows, checkpoints, schemas, and handoffs do not override an owner-approved redesign direction.
 
-## Codex custom agents
+## Campaign skills
 
-- Select a configured role with the exact `agent_type`; `task_name` is only a label. Use `fork_turns: "none"` when selecting a different role.
-- Treat the role TOML as authoritative for its runtime configuration. Do not duplicate its developer instructions in the assignment.
-- If a required role is unavailable or cannot load, report the capability blocker instead of emulating it with a generic child.
+- `chart-campaign` and `run-campaign` are two sessions of one way of working. The operating brief the charting session writes is the contract between them; keep the generic sections of `chart-campaign/templates/operating-brief.md` and the behaviour `run-campaign` expects in step.
+- The Claude Code `run-campaign` folder carries the campaign hooks and the worktree script; test them directly when changed. Codex has no hook equivalent and its copies say so instead of pretending.
+- Templates and examples in this repository carry no client names, hosts, ticket numbers, or other private detail.
 
 ## Validation
 

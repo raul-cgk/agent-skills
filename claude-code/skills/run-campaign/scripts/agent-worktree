@@ -1,0 +1,278 @@
+#!/usr/bin/env python3
+"""Create predictable durable and disposable Git worktrees for coding agents."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+from pathlib import Path
+import secrets
+import shutil
+import subprocess
+import sys
+
+
+DEFAULT_ROOT = "~/Documents/worktrees"
+# Not /tmp: systemd-tmpfiles empties it at boot, which deletes the checkout but
+# leaves its entry in .git/worktrees behind as stale bookkeeping.
+DEFAULT_TEMP_ROOT = "~/.cache/agent-worktrees"
+
+
+class WorktreeError(RuntimeError):
+    pass
+
+
+def run_git(repo: Path, *args: str, check: bool = True) -> subprocess.CompletedProcess[bytes]:
+    result = subprocess.run(
+        ["git", "-C", str(repo), *args],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        check=False,
+    )
+    if check and result.returncode != 0:
+        detail = result.stderr.decode(errors="replace").strip()
+        raise WorktreeError(detail or f"git {' '.join(args)} failed")
+    return result
+
+
+def git_text(repo: Path, *args: str) -> str:
+    return run_git(repo, *args).stdout.decode().strip()
+
+
+def main_checkout(path: Path) -> Path:
+    common_dir = Path(
+        git_text(path, "rev-parse", "--path-format=absolute", "--git-common-dir")
+    ).resolve()
+    if common_dir.name != ".git" or not common_dir.is_dir():
+        raise WorktreeError(f"unsupported Git common directory: {common_dir}")
+    return common_dir.parent
+
+
+def validate_slug(value: str, label: str) -> str:
+    if not value or value in {".", ".."}:
+        raise WorktreeError(f"{label} must not be empty")
+    allowed = set("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._-")
+    if value[0] in ".-" or any(character not in allowed for character in value):
+        raise WorktreeError(
+            f"invalid {label} {value!r}; use letters, digits, dots, underscores, and hyphens"
+        )
+    return value
+
+
+def normalize_root(raw: str) -> Path:
+    root = Path(raw).expanduser().resolve()
+    if root == Path("/") or root == Path.home().resolve():
+        raise WorktreeError(f"refusing unsafe worktree root: {root}")
+    return root
+
+
+def target_path(root: Path, repo_name: str, name: str) -> Path:
+    target = (root / repo_name / name).resolve()
+    if root not in target.parents:
+        raise WorktreeError(f"worktree path escapes configured root: {target}")
+    return target
+
+
+def same_repository(path: Path, expected_main: Path) -> bool:
+    if not path.is_dir():
+        return False
+    try:
+        return main_checkout(path) == expected_main
+    except WorktreeError:
+        return False
+
+
+def branch_exists(repo: Path, branch: str) -> bool:
+    return (
+        run_git(repo, "show-ref", "--verify", "--quiet", f"refs/heads/{branch}", check=False).returncode
+        == 0
+    )
+
+
+def validate_branch(repo: Path, branch: str) -> None:
+    result = run_git(repo, "check-ref-format", "--branch", branch, check=False)
+    if result.returncode != 0:
+        raise WorktreeError(f"invalid branch name: {branch}")
+
+
+def copy_worktree_includes(main: Path, checkout: Path) -> None:
+    include_file = main / ".worktreeinclude"
+    if not include_file.is_file():
+        return
+
+    candidates = run_git(
+        main,
+        "ls-files",
+        "--others",
+        "--ignored",
+        "-z",
+        f"--exclude-from={include_file}",
+    ).stdout.split(b"\0")
+
+    for encoded in candidates:
+        if not encoded:
+            continue
+        relative = Path(os.fsdecode(encoded))
+        if relative.is_absolute() or ".." in relative.parts:
+            raise WorktreeError(f"unsafe .worktreeinclude path: {relative}")
+        if run_git(main, "check-ignore", "--quiet", "--", str(relative), check=False).returncode != 0:
+            continue
+        source = main / relative
+        destination = checkout / relative
+        if not source.is_file() and not source.is_symlink():
+            continue
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, destination, follow_symlinks=False)
+
+
+def create_checkout(
+    main: Path,
+    root: Path,
+    name: str,
+    base: str,
+    *,
+    branch: str | None,
+    copy_includes: bool,
+) -> Path:
+    repo_name = validate_slug(main.name, "repository name")
+    name = validate_slug(name, "worktree name")
+    checkout = target_path(root, repo_name, name)
+
+    if checkout.exists():
+        if not same_repository(checkout, main):
+            raise WorktreeError(f"path already exists and is not this repository's worktree: {checkout}")
+        return checkout
+
+    checkout.parent.mkdir(parents=True, exist_ok=True)
+    if branch is None:
+        run_git(main, "worktree", "add", "--detach", str(checkout), base)
+    else:
+        validate_branch(main, branch)
+        if branch_exists(main, branch):
+            run_git(main, "worktree", "add", str(checkout), branch)
+        else:
+            # --no-track: branching off a remote-tracking base makes git write
+            # branch.<name>.{remote,merge} into .git/config, which fails whenever
+            # a stale .git/config.lock is present and only ever records
+            # origin/<default>, an upstream `git push` refuses to use anyway.
+            run_git(main, "worktree", "add", "--no-track", "-b", branch, str(checkout), base)
+
+    if copy_includes:
+        copy_worktree_includes(main, checkout)
+    return checkout
+
+
+def ref_exists(repo: Path, ref: str) -> bool:
+    return run_git(repo, "show-ref", "--verify", "--quiet", ref, check=False).returncode == 0
+
+
+def cached_fresh_base(main: Path) -> str:
+    # The WorktreeCreate payload carries no base branch, so repositories that
+    # develop off something other than the remote default set worktree.base.
+    configured = run_git(main, "config", "--get", "worktree.base", check=False)
+    if configured.returncode == 0:
+        ref = configured.stdout.decode().strip()
+        if ref and ref_exists(main, ref):
+            return ref
+
+    result = run_git(
+        main, "symbolic-ref", "--quiet", "refs/remotes/origin/HEAD", check=False
+    )
+    if result.returncode == 0:
+        ref = result.stdout.decode().strip()
+        # origin/HEAD survives a remote default-branch rename, so it can point at
+        # a ref that no longer exists.
+        if ref and ref_exists(main, ref):
+            return ref
+    return "HEAD"
+
+
+def command_create(args: argparse.Namespace) -> Path:
+    main = main_checkout(Path(args.repo).expanduser().resolve())
+    return create_checkout(
+        main,
+        normalize_root(args.root),
+        args.name,
+        args.base,
+        branch=args.branch,
+        copy_includes=True,
+    )
+
+
+def command_verification(args: argparse.Namespace) -> Path:
+    main = main_checkout(Path(args.repo).expanduser().resolve())
+    short_sha = git_text(main, "rev-parse", "--short=8", args.sha)
+    name = f"{args.role}-{short_sha}-{secrets.token_hex(3)}"
+    return create_checkout(
+        main,
+        normalize_root(args.root),
+        name,
+        args.sha,
+        branch=None,
+        copy_includes=False,
+    )
+
+
+def command_claude_create(args: argparse.Namespace) -> Path:
+    try:
+        payload = json.load(sys.stdin)
+    except (json.JSONDecodeError, TypeError) as error:
+        raise WorktreeError(f"invalid WorktreeCreate input: {error}") from error
+    cwd = payload.get("cwd")
+    name = payload.get("name")
+    if not isinstance(cwd, str) or not isinstance(name, str):
+        raise WorktreeError("WorktreeCreate input requires string cwd and name fields")
+    main = main_checkout(Path(cwd).expanduser().resolve())
+    return create_checkout(
+        main,
+        normalize_root(args.root),
+        name,
+        cached_fresh_base(main),
+        branch=f"worktree-{name}",
+        copy_includes=True,
+    )
+
+
+def parser() -> argparse.ArgumentParser:
+    result = argparse.ArgumentParser(description=__doc__)
+    subcommands = result.add_subparsers(dest="command", required=True)
+
+    create = subcommands.add_parser("create", help="create or reopen a durable task worktree")
+    create.add_argument("--repo", default=".", help="path inside the source repository")
+    create.add_argument("--name", required=True, help="task slug used in the checkout path")
+    create.add_argument("--branch", required=True, help="existing or new branch to check out")
+    create.add_argument("--base", required=True, help="base ref for a new branch")
+    create.add_argument("--root", default=DEFAULT_ROOT, help="durable worktree root")
+    create.set_defaults(handler=command_create)
+
+    verification = subcommands.add_parser(
+        "verification", help="create a detached disposable review or QA checkout"
+    )
+    verification.add_argument("--repo", default=".", help="path inside the source repository")
+    verification.add_argument("--role", required=True, choices=("review", "qa", "repro"))
+    verification.add_argument("--sha", required=True, help="exact candidate commit")
+    verification.add_argument("--root", default=DEFAULT_TEMP_ROOT, help="disposable root")
+    verification.set_defaults(handler=command_verification)
+
+    claude = subcommands.add_parser(
+        "claude-create", help="handle Claude Code WorktreeCreate JSON from stdin"
+    )
+    claude.add_argument("--root", default=DEFAULT_ROOT, help="durable worktree root")
+    claude.set_defaults(handler=command_claude_create)
+    return result
+
+
+def main() -> int:
+    args = parser().parse_args()
+    try:
+        checkout = args.handler(args)
+    except (OSError, WorktreeError) as error:
+        print(f"agent-worktree: {error}", file=sys.stderr)
+        return 1
+    print(checkout)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -17,8 +17,7 @@ Options:
   --replace       Replace differing existing targets without a backup.
   -h, --help      Show this help.
 
-Selecting maintainer-orchestrator also installs github-triage,
-github-autoreview, custom-agent definitions, and required Claude Code verification-hook files.
+run-campaign's hooks and worktree script are not installed automatically; see its SKILL.md.
 EOF
 }
 
@@ -37,13 +36,13 @@ for arg in "$@"; do
 done
 
 all_skills=(
-  github-autoreview
+  chart-campaign
+  code-change-review
   github-triage
-  maintainer-orchestrator
+  run-campaign
   skill-authoring
   skill-evaluator
-  work-contract
-  work-planning
+  to-issues
 )
 
 contains() {
@@ -65,12 +64,6 @@ for skill in "${requested[@]}"; do
     exit 2
   }
 done
-
-if contains maintainer-orchestrator "${requested[@]}"; then
-  for dependency in github-triage github-autoreview; do
-    contains "$dependency" "${requested[@]}" || requested+=("$dependency")
-  done
-fi
 
 same_content() {
   local src="$1" dst="$2"
@@ -139,25 +132,9 @@ install_skills() {
   done
 }
 
-install_agents() {
-  local source="$1" destination="$2" file
-  for file in "$source"/*; do
-    [ -f "$file" ] || continue
-    install_path "$file" "$destination/$(basename "$file")"
-  done
-}
-
 install_claude() {
   echo "Claude Code skills:"
   install_skills claude-code "$HOME/.claude/skills"
-
-  if contains maintainer-orchestrator "${requested[@]}"; then
-    echo "Claude Code maintainer workflow assets:"
-    install_agents "$repo/claude-code/agents" "$HOME/.claude/agents"
-    install_path "$repo/claude-code/hooks/validate-verification-bash.sh" \
-      "$HOME/.claude/hooks/agent-skills/validate-verification-bash.sh"
-  fi
-
 }
 
 install_codex() {
@@ -171,12 +148,6 @@ install_codex() {
       install_path "$repo/codex/skills/$skill" "$legacy"
     fi
   done
-
-  if contains maintainer-orchestrator "${requested[@]}"; then
-    echo "Codex maintainer workflow assets:"
-    install_agents "$repo/codex/agents" "$HOME/.codex/agents"
-  fi
-
 }
 
 echo "Installing from $repo (harness: $mode, method: $method)"
