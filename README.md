@@ -8,8 +8,8 @@ Each skill is available in native Claude Code and Codex formats. Every skill fol
 
 | Skill | Use it when |
 |---|---|
-| [`chart-campaign`](codex/skills/chart-campaign/SKILL.md) | Turning a large, foggy effort into a campaign: ground-truth document, map issue with `Decide:`/`Lane:`/`Ops:` sub-issues, operating brief, kickoff prompt |
-| [`run-campaign`](codex/skills/run-campaign/SKILL.md) | Being the root session of a charted campaign: frontier, one worker per lane, fresh reviewers, owner interrupted only for decisions and owner-run steps |
+| [`plan-project`](codex/skills/plan-project/SKILL.md) | Turning a large, foggy effort into a project plan: ground-truth issue, map issue with `Decide:`/`Lane:`/`Ops:` sub-issues, kickoff prompt |
+| [`lead-project`](codex/skills/lead-project/SKILL.md) | Being the lead session of a planned project: frontier, one worker per lane, fresh reviewers, owner interrupted only for decisions and owner-run steps |
 | [`to-issues`](codex/skills/to-issues/SKILL.md) | Turning a bounded request, plan, or conversation into self-contained implementation issues |
 | [`github-triage`](codex/skills/github-triage/SKILL.md) | Routing a scoped queue of GitHub issues and PRs by the evidence actually present |
 | [`code-change-review`](codex/skills/code-change-review/SKILL.md) | Reviewing a complete change for material correctness, design, test, and preservation problems |
@@ -18,7 +18,7 @@ Each skill is available in native Claude Code and Codex formats. Every skill fol
 
 The table links to the Codex versions. Matching Claude Code versions live under [`claude-code/skills/`](claude-code/skills/).
 
-`chart-campaign` and `run-campaign` are two halves of one way of working: a charting session produces the map issue and an operating brief, and a fresh root session runs the campaign from those two artifacts alone. The other skills stand on their own; the campaign's reviewer template points at `code-change-review` when it is installed.
+`plan-project` and `lead-project` are two halves of one way of working: a planning session produces the map issue, and a fresh lead session leads the project from that issue alone. The other skills stand on their own.
 
 ## Quick start
 
@@ -54,7 +54,7 @@ cp -R codex/skills/to-issues ~/.agents/skills/to-issues
 cp -R claude-code/skills/to-issues ~/.claude/skills/to-issues
 ```
 
-`run-campaign` (Claude Code) ships two user-level hooks and a worktree script under its own folder. They are not installed automatically: copy them into `~/.claude/hooks/` and register them in `~/.claude/settings.json` as its SKILL.md describes.
+`lead-project` (Claude Code) ships two worktree scripts under its own folder.
 
 ## Customize a skill
 

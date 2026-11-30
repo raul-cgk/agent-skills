@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Remove worktrees whose work has landed. Usage:
-#   campaign-worktree-sweep <repo> <base-branch> [remove]
+#   worktree-sweep <repo> <base-branch> [remove]
 # Without "remove" it only classifies. A worktree is SAFE when its tree is clean and its
 # HEAD is reachable from origin/<base> or origin/main, or its branch has a merged PR.
 # Kept: the main checkout, dirty trees, harness-managed worktrees (~/.codex, .claude/worktrees),

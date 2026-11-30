@@ -40,10 +40,10 @@ Instructions for agents modifying this repository. These are repository rules, n
 - Ground a redesign in intended behavior, the current implementation, relevant evidence, and owner judgment. Controlled comparisons are optional diagnostics, not a prerequisite for making a usable improvement.
 - Existing meta-skills such as `skill-authoring` and `skill-evaluator` are themselves under review. They may supply useful context or mechanics, but their current workflows, checkpoints, schemas, and handoffs do not override an owner-approved redesign direction.
 
-## Campaign skills
+## Project skills
 
-- `chart-campaign` and `run-campaign` are two sessions of one way of working. The operating brief the charting session writes is the contract between them; keep the generic sections of `chart-campaign/templates/operating-brief.md` and the behaviour `run-campaign` expects in step.
-- The Claude Code `run-campaign` folder carries the campaign hooks and the worktree script; test them directly when changed. Codex has no hook equivalent and its copies say so instead of pretending.
+- `plan-project` and `lead-project` are two sessions of one way of working. The map issue the planning session writes is the contract between them; keep what `plan-project` puts in the map and what `lead-project` reads from it in step. Neither skill saves files into the project: project state lives on the tracker.
+- The Claude Code `lead-project` folder carries the worktree scripts and two hooks (a merge gate and a brief injector, both inactive unless a saved brief exists); test them directly when changed.
 - Templates and examples in this repository carry no client names, hosts, ticket numbers, or other private detail.
 
 ## Validation

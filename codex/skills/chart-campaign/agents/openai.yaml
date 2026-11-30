@@ -1,7 +1,0 @@
-interface:
-  display_name: "Chart Campaign"
-  short_description: "Chart a large effort as a campaign map."
-  default_prompt: "$chart-campaign Establish ground truth, then chart this effort as a campaign map with Decide/Lane/Ops tickets, an operating brief and a kickoff prompt."
-
-policy:
-  allow_implicit_invocation: false

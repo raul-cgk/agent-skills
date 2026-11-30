@@ -17,7 +17,7 @@ Options:
   --replace       Replace differing existing targets without a backup.
   -h, --help      Show this help.
 
-run-campaign's hooks and worktree script are not installed automatically; see its SKILL.md.
+lead-project's worktree scripts are not registered automatically; see its SKILL.md.
 EOF
 }
 
@@ -36,10 +36,10 @@ for arg in "$@"; do
 done
 
 all_skills=(
-  chart-campaign
+  plan-project
   code-change-review
   github-triage
-  run-campaign
+  lead-project
   skill-authoring
   skill-evaluator
   to-issues

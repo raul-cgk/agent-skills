@@ -1,0 +1,7 @@
+interface:
+  display_name: "Lead Project"
+  short_description: "Lead session for a planned project."
+  default_prompt: "$lead-project Open a sitting on this project map: report the frontier, then move the lanes."
+
+policy:
+  allow_implicit_invocation: true

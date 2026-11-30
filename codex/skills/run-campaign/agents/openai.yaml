@@ -1,7 +1,0 @@
-interface:
-  display_name: "Run Campaign"
-  short_description: "Root session for a charted campaign."
-  default_prompt: "$run-campaign Open a sitting on this campaign map: report the frontier, then move the lanes."
-
-policy:
-  allow_implicit_invocation: true

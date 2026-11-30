@@ -1,0 +1,7 @@
+interface:
+  display_name: "Plan Project"
+  short_description: "Plan a large effort as a project map."
+  default_prompt: "$plan-project Establish ground truth, then plan this effort as a project map with Decide/Lane/Ops tickets and a kickoff prompt."
+
+policy:
+  allow_implicit_invocation: false
